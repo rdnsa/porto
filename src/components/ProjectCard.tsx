@@ -30,7 +30,8 @@ export function ProjectCard({
   onOpen: (event: MouseEvent, slug: string) => void;
 }) {
   const t = useT();
-  const dark = project.theme === "dark";
+  // Black and white cards alternate along the carousel, whatever order the projects are in.
+  const dark = position % 2 === 1;
 
   return (
     <article

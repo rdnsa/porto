@@ -136,15 +136,15 @@
       "name": "IFC News",
       "category": "AI · Fintech media",
       "tagline": "AI-powered financial news & investment platform.",
-      "summary": "An AI-powered financial platform designed to bridge the gap between complex market data and actionable investment intelligence for emerging investors.",
-      "description": "A digital financial platform that helps users discover, understand, and analyze financial market information through news, market insights, and AI-powered features.",
+      "summary": "An AI-powered financial platform that turns Indonesian market news and data into insight an emerging investor can act on.",
+      "description": "IFC News is a financial platform for Indonesian retail investors. It gathers market news from many sources, summarises and translates every story into Indonesian, English and Chinese, links it to the stocks and sectors it affects, and adds AI stock analysis, weekly market analysis, charts and a portfolio tracker. Free accounts get a daily allowance; Premium unlocks the rest.",
       "role": "Product & Project Manager",
       "roleDetail": "Set up the development process and product roadmap, then pulled the growth levers — SEO, infrastructure cost, payments and a freemium tier.",
       "company": "PT InfantAI Teknologi Nusantara",
       "year": "2025 — 2026",
       "url": "https://ifcnews.id",
-      "cover": "projects/ifc-news/home.webp",
-      "coverAlt": "IFC News homepage: Indonesian markets, decoded by AI",
+      "cover": "projects/ifc-news/market-dark.webp",
+      "coverAlt": "IFC News market desk: IHSG, rupiah and gold prices above the IHSG candlestick chart and the most popular stocks",
       "coverFocus": "center",
       "theme": "dark",
       "metrics": [
@@ -167,23 +167,58 @@
       ],
       "modules": [
         {
-          "title": "Financial News",
-          "body": "Indonesian market news with real-time translation into the reader's language."
+          "title": "News Stream",
+          "body": "Indonesian market news from many outlets, summarised by AI, translated into the reader's language and linked to the stocks it mentions."
         },
         {
-          "title": "AI-Powered Insights",
-          "body": "AI summaries and sentiment on every story, alongside revenue, net profit and market cap."
+          "title": "AI summaries & sentiment",
+          "body": "Every story gets a short summary and a positive, neutral or negative sentiment, plus the revenue, net profit and market cap of the companies in it."
         },
         {
-          "title": "Stock Picks & Weekly Analysis",
-          "body": "A daily top pick with target price and stop-loss, plus market sentiment and weekly analysis."
+          "title": "Stock analysis",
+          "body": "AI scores each stock 0–100 on quality, growth and risk, then suggests buy, hold or sell with a target price and stop-loss."
         },
         {
-          "title": "Personalized Interests",
-          "body": "A feed shaped around each reader's financial interests."
+          "title": "Weekly Analysis",
+          "body": "An AI headline and summary of the week's market, with an investor signal and its confidence level."
+        },
+        {
+          "title": "Market desk",
+          "body": "The homepage opens on the IHSG chart, the rupiah, the gold price and the most active stocks, with a live ticker across the top."
+        },
+        {
+          "title": "Sectors & trends",
+          "body": "News grouped by sector, and the tickers mentioned most this week or month."
+        },
+        {
+          "title": "Portfolio Watch & Owl-bot",
+          "body": "Track a portfolio and import broker statements as PDFs. Owl-bot answers questions, but only with numbers it can source."
+        },
+        {
+          "title": "Freemium & Premium",
+          "body": "Free accounts read 5 full articles and 3 stock analyses a day. Every verified account gets a 7-day Premium trial."
         }
       ],
-      "flows": [],
+      "flows": [
+        {
+          "title": "From headline to insight",
+          "steps": [
+            "Many sources",
+            "AI summary & sentiment",
+            "Indonesian, English, Chinese",
+            "Linked to stocks & sectors",
+            "Your feed"
+          ]
+        },
+        {
+          "title": "Freemium",
+          "steps": [
+            "Free account",
+            "7-day Premium trial",
+            "Premium monthly or yearly"
+          ]
+        }
+      ],
       "stories": [
         {
           "title": "Process & organic growth",
@@ -236,14 +271,54 @@
       ],
       "gallery": [
         {
+          "src": "projects/ifc-news/market.webp",
+          "alt": "IFC News market desk in light mode: IHSG, rupiah and gold above the IHSG chart and popular stocks",
+          "caption": "The market desk in light mode."
+        },
+        {
+          "src": "projects/ifc-news/home.webp",
+          "alt": "IFC News homepage hero: news, stocks and your portfolio in one place",
+          "caption": "The homepage: search any stock, or start from one story in three languages."
+        },
+        {
+          "src": "projects/ifc-news/home-stream.webp",
+          "alt": "Homepage News Stream chapter: one story shown in Indonesian, English and Chinese",
+          "caption": "One story, three languages: the homepage News Stream chapter."
+        },
+        {
           "src": "projects/ifc-news/news-stream.webp",
-          "alt": "IFC News news stream with AI summaries and sentiment",
-          "caption": "News Stream — AI summaries, sentiment and fundamentals on every story."
+          "alt": "News Stream with an AI summary, sentiment and linked tickers",
+          "caption": "News Stream: AI summary, sentiment and linked tickers on every story."
+        },
+        {
+          "src": "projects/ifc-news/article.webp",
+          "alt": "Article page with an AI summary and a free-account reading limit",
+          "caption": "An article: AI summary first, with a daily reading limit for free accounts."
+        },
+        {
+          "src": "projects/ifc-news/stocks.webp",
+          "alt": "Indonesian Stocks page with AI scores, filters and sorting",
+          "caption": "Indonesian Stocks, scored by AI."
         },
         {
           "src": "projects/ifc-news/weekly-analysis.webp",
-          "alt": "IFC News Weekly Analysis page with an AI headline, weekly summary and an investor sentiment signal",
-          "caption": "Weekly Analysis — an AI headline, weekly summary and investor signal."
+          "alt": "Weekly Analysis page with an AI headline, weekly summary and an investor signal",
+          "caption": "Weekly Analysis: AI headline, summary and investor signal."
+        },
+        {
+          "src": "projects/ifc-news/sectors.webp",
+          "alt": "Sector News Impact page with news grouped into eleven sectors",
+          "caption": "Sector News Impact."
+        },
+        {
+          "src": "projects/ifc-news/trending.webp",
+          "alt": "Trending page with the most-mentioned tickers this week",
+          "caption": "Trending tickers this week."
+        },
+        {
+          "src": "projects/ifc-news/premium.webp",
+          "alt": "Premium page with Free, Monthly Rp50,000 and Annual Rp500,000 plans",
+          "caption": "Plans: Free, Rp50,000 a month or Rp500,000 a year."
         },
         {
           "src": "projects/ifc-news/search-console.webp",
@@ -323,6 +398,210 @@
         }
       ],
       "gallery": []
+    },
+    {
+      "slug": "satglow-store",
+      "name": "Satglow Store",
+      "category": "E-commerce · Beauty",
+      "tagline": "Body care for your zodiac, sold direct.",
+      "summary": "Satellite of Glow's own online store: shop by zodiac sign, see the shipping fee before you pay, pay through Midtrans, and track the order. Stock is held at checkout so nothing oversells.",
+      "description": "Until this store, Satellite of Glow sold only through marketplaces. Satglow Store is its own shop: customers find their sign, check out in three steps with the shipping fee shown before they pay, and follow the order to delivery. Staff run orders, stock, shipping rates, promotions and content from one back office. The store keeps its own stock or reads it from the Satglow ERP's e-commerce warehouse.",
+      "role": "Product & Project Manager",
+      "roleDetail": "Managed requirements, priorities and delivery for the store, from the catalogue and checkout to the link with the Satglow ERP.",
+      "company": "PT InfantAI Teknologi Nusantara",
+      "year": "2026",
+      "url": "https://shop.satelliteofglow.com",
+      "cover": "projects/satglow-store/catalog-dark.webp",
+      "coverAlt": "Satglow Store catalogue in dark mode: search, category and zodiac filters above the Suds Of shower gels",
+      "coverFocus": "start",
+      "theme": "light",
+      "metrics": [],
+      "modules": [
+        {
+          "title": "Shop by sign",
+          "body": "A zodiac finder with all twelve signs and their dates, filters for category and sign, and two collections: I Am Zodiac lotions and Suds Of shower gels."
+        },
+        {
+          "title": "Checkout without surprises",
+          "body": "Three steps: details, address, payment. A postal code fills in the village, district, city and province, and subtotal, discount, shipping fee and total all show before the customer pays. Unfinished checkouts are saved."
+        },
+        {
+          "title": "Payments & order tracking",
+          "body": "Midtrans payments, confirmed by a signed webhook. Each order page shows its status, delivery estimate and payment link, and can re-check a payment on demand."
+        },
+        {
+          "title": "Stock that can't oversell",
+          "body": "Items are reserved at checkout, then committed or released, and the batch that expires first ships first. A product can't go live until its BPOM number, barcode, sign and shelf life are filled in."
+        },
+        {
+          "title": "Back office",
+          "body": "A dashboard with revenue, orders by status and low stock. Staff process and ship orders, print packing slips, import products from CSV with a dry run, and set shipping rates by province and city."
+        },
+        {
+          "title": "Three languages, ERP-ready",
+          "body": "Bahasa Indonesia, English and Simplified Chinese, in light or dark mode. In ERP mode, stock comes from the Satglow ERP and staff sign in with their ERP accounts."
+        }
+      ],
+      "flows": [
+        {
+          "title": "Order lifecycle",
+          "steps": [
+            "Find your sign",
+            "Add to bag",
+            "Address & shipping fee",
+            "Pay with Midtrans",
+            "Packed & shipped",
+            "Completed"
+          ]
+        }
+      ],
+      "stories": [],
+      "gallery": [
+        {
+          "src": "projects/satglow-store/home.webp",
+          "alt": "Satglow Store homepage with the Let Yourself Spark banner and a Suds Of shower gel promotion",
+          "caption": "The homepage, with rotating campaign banners."
+        },
+        {
+          "src": "projects/satglow-store/shelf.webp",
+          "alt": "Product shelf with All, Bath & Body, Fragrance and Hair Care tabs",
+          "caption": "The homepage shelf, by category."
+        },
+        {
+          "src": "projects/satglow-store/zodiac-finder.webp",
+          "alt": "Shop by sign: twelve zodiac tiles with their date ranges",
+          "caption": "The zodiac finder: start with your birthday."
+        },
+        {
+          "src": "projects/satglow-store/products.webp",
+          "alt": "All products page with search, sort, category chips and zodiac sign chips",
+          "caption": "All products, filterable by category and sign."
+        },
+        {
+          "src": "projects/satglow-store/collection.webp",
+          "alt": "I Am Zodiac collection: twelve body lotions, one per sign",
+          "caption": "The I Am Zodiac collection."
+        },
+        {
+          "src": "projects/satglow-store/product.webp",
+          "alt": "I Am Aries Body Lotion page with price, stock status, quantity, Add to bag and Buy now",
+          "caption": "A product page. Buy now goes straight to checkout."
+        },
+        {
+          "src": "projects/satglow-store/product-details.webp",
+          "alt": "Product highlights and details: ingredients, birthstone, zodiac period and barcode",
+          "caption": "Highlights and details: ingredients, birthstone, sign dates, barcode."
+        },
+        {
+          "src": "projects/satglow-store/home-zh.webp",
+          "alt": "The store homepage in Simplified Chinese",
+          "caption": "The same store in Simplified Chinese."
+        },
+        {
+          "src": "projects/satglow-store/product-dark.webp",
+          "alt": "The Aries lotion product page in dark mode",
+          "caption": "Dark mode."
+        },
+        {
+          "src": "projects/satglow-store/mobile.webp",
+          "alt": "Three phone screens: homepage, zodiac finder and product page",
+          "caption": "On a phone, with a bottom navigation bar."
+        }
+      ]
+    },
+    {
+      "slug": "satellite-of-glow",
+      "name": "Satellite of Glow",
+      "category": "Beauty · Brand site",
+      "tagline": "The brand site for zodiac body care.",
+      "summary": "The landing page and catalogue for a local body-care brand that matches lotions, shower gels and perfumes to your zodiac sign, then sends buyers on to Shopee, Tokopedia and Blibli.",
+      "description": "Satellite of Glow is an Indonesian body-care brand built around the zodiac: twelve body lotions, one for each sign, four shower gels for the four elements, and eight perfumes. Its site is the brand's front door. It tells the story, gives every product its own page, publishes articles in Indonesian and English, and recruits resellers. It sells nothing itself: every Purchase button leads to the brand's marketplace stores, and customer service runs on WhatsApp.",
+      "role": "Product & Project Manager",
+      "roleDetail": "Managed the brand site's requirements, priorities and delivery alongside the Satglow store and ERP.",
+      "company": "PT InfantAI Teknologi Nusantara",
+      "year": "2026",
+      "url": "https://satelliteofglow.com",
+      "cover": "projects/satellite-of-glow/home.webp",
+      "coverAlt": "Satellite of Glow homepage: Let Yourself Spark, with the full range of zodiac lotions and shower gels in a flower field",
+      "coverFocus": "center",
+      "theme": "light",
+      "metrics": [],
+      "modules": [
+        {
+          "title": "Zodiac & element catalogue",
+          "body": "Twelve zodiac lotions, four element shower gels and eight perfumes, each on its own page with date range, key ingredients, birthstone and BPOM number, coloured for its sign."
+        },
+        {
+          "title": "Marketplace funnel",
+          "body": "The site sells nothing itself. Every Purchase button opens the brand's Shopee or Tokopedia store, the footer adds Blibli, and a WhatsApp button for customer service sits on every page."
+        },
+        {
+          "title": "Article library for search",
+          "body": "Separate Indonesian and English article lists on skin care, scent and the zodiac. Every article has its own title and meta description, and the site keeps a sitemap."
+        },
+        {
+          "title": "Reseller programme",
+          "body": "A reseller page with a qualification form: province, existing shop, online or offline, and budget band. Applications land in an admin list that exports to Excel."
+        },
+        {
+          "title": "Admin CMS",
+          "body": "Staff publish articles, change the homepage tiles and schedule campaign popups by date. A visitor sees each popup at most once a day."
+        }
+      ],
+      "flows": [
+        {
+          "title": "Customer journey",
+          "steps": [
+            "Instagram, TikTok or search",
+            "Article or product page",
+            "Find your sign",
+            "Shopee, Tokopedia or Blibli"
+          ]
+        }
+      ],
+      "stories": [],
+      "gallery": [
+        {
+          "src": "projects/satellite-of-glow/whats-new.webp",
+          "alt": "What's New section with Instagram posts of the Suds Of shower gels",
+          "caption": "What's New: the latest Instagram posts, under the hero."
+        },
+        {
+          "src": "projects/satellite-of-glow/about.webp",
+          "alt": "About block over a flower field: 12 zodiac lotions, 4 element shower gels and 8 perfumes",
+          "caption": "The brand story: 12 zodiac lotions, 4 element shower gels, 8 perfumes."
+        },
+        {
+          "src": "projects/satellite-of-glow/zodiac-lotion.webp",
+          "alt": "I Am Aries Body Lotion page with date range, birthstone, key ingredients and Shopee and Tokopedia buttons",
+          "caption": "A zodiac lotion page: date range, birthstone, ingredients, BPOM number, and buttons out to the marketplaces."
+        },
+        {
+          "src": "projects/satellite-of-glow/element-wash.webp",
+          "alt": "Fire Blast Shower Gel page for Aries, Leo and Sagittarius",
+          "caption": "An element shower gel, matched to its three fire signs."
+        },
+        {
+          "src": "projects/satellite-of-glow/perfume.webp",
+          "alt": "Dark Segreto eau de parfum page with a script tagline",
+          "caption": "Each perfume gets its own dark page and story."
+        },
+        {
+          "src": "projects/satellite-of-glow/articles.webp",
+          "alt": "Indonesian article list with four article cards and pagination",
+          "caption": "The Indonesian article library. English articles have their own list."
+        },
+        {
+          "src": "projects/satellite-of-glow/reseller.webp",
+          "alt": "Reseller page: first zodiac body lotion in Indonesia, over 12,000 pieces sold in 4 days at Jakarta X Beauty 2022",
+          "caption": "The reseller page leads with the brand's Jakarta X Beauty 2022 result."
+        },
+        {
+          "src": "projects/satellite-of-glow/mobile.webp",
+          "alt": "Three phone screens: homepage, Aries lotion page and an article",
+          "caption": "On a phone: homepage, product page and an article."
+        }
+      ]
     },
     {
       "slug": "nordpartners",
@@ -545,60 +824,121 @@
       "slug": "kato-report",
       "name": "Kato Report",
       "category": "AI · Campus facilities",
-      "tagline": "Toilet reports that go straight to the cleaning staff.",
-      "summary": "A campus toilet-reporting app for UPI Tasikmalaya: students scan a QR code on the door to report, cleaning staff close the reports, and an AI chatbot answers questions about the data.",
-      "description": "A web app for the Universitas Pendidikan Indonesia Tasikmalaya campus. Students report a dirty or broken toilet by scanning the QR code on its door, with no sign-in and no name needed. Reports go straight to the cleaning staff, every report’s status is public, and supervisors can ask an AI chatbot about the data in plain language. In short, it works much like JakLapor in Jakarta’s JAKI app, but for a campus.",
+      "tagline": "Campus cleanliness reports that go straight to the cleaning staff.",
+      "summary": "A campus cleanliness app for UPI Tasikmalaya: anyone scans a QR code to report, AI sorts the report, cleaning staff fix it with photo proof, and supervisors ask an AI chatbot about the data.",
+      "description": "A web app for the Universitas Pendidikan Indonesia Tasikmalaya campus. Anyone can report a dirty spot or broken facility by scanning the QR code where they are, with no sign-in. AI sets the category and priority, the report goes straight to the cleaning staff, and it can only be closed with a photo of the finished work. Every report's status is public. Supervisors see the whole campus on a dashboard and can ask an AI chatbot about it in plain language. In short, it works much like JakLapor in Jakarta's JAKI app, but for a campus.",
       "role": "Product & Project Manager",
-      "roleDetail": "Defined the product for three roles — students, cleaning staff and supervisors — from the QR reporting flow to the AI analytics.",
+      "roleDetail": "Defined the product for three roles — reporters, cleaning staff and supervisors — and wrote the PRD, from the QR reporting flow to the AI analytics.",
       "company": null,
       "year": "2026",
       "url": "https://ai-complaint.yvrtz.workers.dev",
-      "cover": "projects/kato-report/roles-dark.webp",
-      "coverAlt": "Kato Report home: choose your role as student, cleaning staff or supervisor",
-      "coverFocus": "start",
+      "cover": "projects/kato-report/home.webp",
+      "coverAlt": "Kato Report home: choose your role as a reporter or cleaning staff, no account needed",
+      "coverFocus": "center",
       "theme": "dark",
-      "metrics": [],
+      "metrics": [
+        {
+          "value": "35 of 39",
+          "label": "Functional requirements shipped"
+        },
+        {
+          "value": "29",
+          "label": "Campus locations with QR codes"
+        },
+        {
+          "value": "3",
+          "label": "Roles: reporter, staff, supervisor"
+        }
+      ],
       "modules": [
         {
           "title": "Report by QR, no sign-in",
-          "body": "Every toilet door has a QR sticker that opens the report form for that exact toilet. A building map and floor picker cover stickers that are missing or damaged."
+          "body": "Every location has a QR sticker that opens the report form for that spot. A building map and floor picker cover missing stickers, and photos come only from the live camera, not the gallery."
         },
         {
-          "title": "Cleaning staff queue",
-          "body": "Staff pick their name, see waiting reports with priority and category, and record the toilets they have cleaned."
+          "title": "AI triage that never blocks",
+          "body": "AI sets the category and priority after the report is saved: high when something is unsafe or unusable. If the AI fails, the report still goes through and can be re-analysed in one click."
+        },
+        {
+          "title": "Cleaning staff queue & daily tasks",
+          "body": "Staff sign in, claim reports and close them with a proof photo. Daily-task photos are stamped with name, area, time and GPS, and old or reused photos are rejected."
         },
         {
           "title": "Public tracking & leaderboard",
-          "body": "Every report and its status is open to anyone, filterable by status and priority. A leaderboard ranks reporters by reports that led to a real fix."
+          "body": "Every report has a public status timeline, filterable by status and priority. The public board shows only the AI summary, never the reporter's words, photos or staff names."
         },
         {
-          "title": "AI chatbot on the data",
-          "body": "Supervisors ask questions in plain language, such as the busiest building or the average resolution time. The AI only sees aggregates from the database, never raw complaint text."
+          "title": "Kato Bot",
+          "body": "Ask in plain language, such as the busiest building or the average resolution time. The AI can only run four approved queries on aggregates and never sees raw complaints."
+        },
+        {
+          "title": "Supervisor dashboard",
+          "body": "Charts, a daily AI summary at 17:00, an activity log that can't be erased, staff accounts, printable QR stickers, and Excel, PDF and CSV exports."
         }
       ],
       "flows": [
         {
           "title": "Report lifecycle",
           "steps": [
-            "Scan the QR on the door",
-            "Report",
-            "Cleaning staff queue",
-            "Cleaned & resolved",
+            "Scan the QR",
+            "Report with a live photo",
+            "AI sets category & priority",
+            "Staff fix it, with proof",
             "Public status"
           ]
         }
       ],
-      "stories": [],
+      "stories": [
+        {
+          "title": "Reports that reach the staff, and work that can be checked",
+          "challenge": [
+            "Complaints about campus facilities **rarely reached the cleaning staff**.",
+            "A claim that a spot was **cleaned could not be checked**.",
+            "Daily work reports went over **WhatsApp**, where an **old photo could pass for a new one**."
+          ],
+          "responsibilities": [
+            "Wrote the **PRD** and defined the product for **three roles**.",
+            "Set the **rules for the AI**: what it decides, what it sees, and what happens when it fails.",
+            "Planned the roadmap and **tested every flow** before release."
+          ],
+          "initiatives": [
+            "**No sign-in to report**, because a registration wall kills adoption.",
+            "**Live-camera photos only**, and a report can't close without a **proof photo**.",
+            "**Replaced an AI photo verdict** with an AI description after it rejected genuine work too often.",
+            "Kept **Kato Bot on aggregates**: four approved queries, no raw complaints, staff names for supervisors only."
+          ],
+          "impact": [
+            "**35 of 39** functional requirements shipped; 1 partial, 3 planned.",
+            "Grew from toilets to **every campus location**, 29 of them with their own QR code.",
+            "Backed by **Playwright end-to-end and API tests** that run against a mock AI."
+          ]
+        }
+      ],
       "gallery": [
         {
-          "src": "projects/kato-report/building-map-dark.webp",
-          "alt": "UPI Tasikmalaya building map with lettered buildings",
-          "caption": "Building map and floor picker, for toilets whose QR sticker is missing."
+          "src": "projects/kato-report/mobile-report-flow.webp",
+          "alt": "Three phone screens: the QR report form, the report status timeline and Kato Bot",
+          "caption": "On a phone: report from the QR, follow the status, ask Kato Bot."
         },
         {
-          "src": "projects/kato-report/report-list-dark.webp",
-          "alt": "Incoming reports page showing 3 of 4 reports resolved with low- and medium-priority report cards",
-          "caption": "Public report tracker with status and priority filters."
+          "src": "projects/kato-report/reports.webp",
+          "alt": "Public report board with priority, status and category on every report",
+          "caption": "The public board shows only the AI summary of each report."
+        },
+        {
+          "src": "projects/kato-report/chatbot.webp",
+          "alt": "Kato Bot open over the homepage with suggested questions",
+          "caption": "Kato Bot answers from aggregate data only."
+        },
+        {
+          "src": "projects/kato-report/building-map.webp",
+          "alt": "Report form with the UPI Tasikmalaya building map and floor picker",
+          "caption": "Building map and floor picker, for spots whose QR sticker is missing."
+        },
+        {
+          "src": "projects/kato-report/mobile-public.webp",
+          "alt": "Three phone screens: home, the public report board and the building map",
+          "caption": "Home, the public board and the building map on a phone."
         }
       ]
     }
@@ -940,10 +1280,10 @@
           "slug": "ifc-news",
           "category": "AI · Media fintech",
           "tagline": "Platform berita keuangan & investasi berbasis AI.",
-          "summary": "Platform keuangan berbasis AI yang menjembatani data pasar yang kompleks dengan wawasan investasi yang bisa langsung ditindaklanjuti bagi investor pemula.",
-          "description": "Platform keuangan digital yang membantu pengguna menemukan, memahami, dan menganalisis informasi pasar keuangan melalui berita, wawasan pasar, dan fitur berbasis AI.",
+          "summary": "Platform keuangan berbasis AI yang mengubah berita dan data pasar Indonesia menjadi wawasan yang bisa langsung ditindaklanjuti investor pemula.",
+          "description": "IFC News adalah platform keuangan untuk investor ritel Indonesia. Platform ini mengumpulkan berita pasar dari banyak sumber, meringkas dan menerjemahkan setiap berita ke bahasa Indonesia, Inggris, dan Mandarin, menautkannya ke saham dan sektor yang terdampak, lalu melengkapinya dengan analisis saham AI, analisis pasar mingguan, grafik, dan pelacak portofolio. Akun gratis mendapat kuota harian; Premium membuka sisanya.",
           "roleDetail": "Membangun proses pengembangan dan roadmap produk, lalu menggerakkan tuas pertumbuhan — SEO, biaya infrastruktur, pembayaran, dan paket freemium.",
-          "coverAlt": "Beranda IFC News: pasar Indonesia, diurai oleh AI",
+          "coverAlt": "Meja pasar IFC News: IHSG, kurs rupiah, dan harga emas di atas grafik candlestick IHSG dan daftar saham terpopuler",
           "metrics": [
             {
               "label": "Total impresi"
@@ -960,20 +1300,36 @@
           ],
           "modules": [
             {
-              "title": "Berita Keuangan",
-              "body": "Berita pasar Indonesia dengan terjemahan real-time ke bahasa pembaca."
+              "title": "News Stream",
+              "body": "Berita pasar Indonesia dari banyak media, diringkas AI, diterjemahkan ke bahasa pembaca, dan ditautkan ke saham yang disebut."
             },
             {
-              "title": "Wawasan Berbasis AI",
-              "body": "Ringkasan dan sentimen AI di setiap berita, lengkap dengan pendapatan, laba bersih, dan kapitalisasi pasar."
+              "title": "Ringkasan & sentimen AI",
+              "body": "Setiap berita mendapat ringkasan singkat dan sentimen positif, netral, atau negatif, lengkap dengan pendapatan, laba bersih, dan kapitalisasi pasar perusahaan di dalamnya."
             },
             {
-              "title": "Rekomendasi Saham & Analisis Mingguan",
-              "body": "Satu pilihan saham harian dengan target harga dan stop-loss, ditambah sentimen pasar dan analisis mingguan."
+              "title": "Analisis saham",
+              "body": "AI memberi skor 0–100 untuk kualitas, pertumbuhan, dan risiko setiap saham, lalu menyarankan beli, tahan, atau jual lengkap dengan target harga dan stop-loss."
             },
             {
-              "title": "Minat yang Dipersonalisasi",
-              "body": "Feed yang disesuaikan dengan minat keuangan setiap pembaca."
+              "title": "Analisis Mingguan",
+              "body": "Headline dan ringkasan AI tentang pasar sepekan, dengan sinyal investor dan tingkat keyakinannya."
+            },
+            {
+              "title": "Meja pasar",
+              "body": "Beranda dibuka dengan grafik IHSG, kurs rupiah, harga emas, dan saham teraktif, dengan ticker langsung di bagian atas."
+            },
+            {
+              "title": "Sektor & tren",
+              "body": "Berita yang dikelompokkan per sektor, dan ticker yang paling sering disebut pekan atau bulan ini."
+            },
+            {
+              "title": "Portfolio Watch & Owl-bot",
+              "body": "Pantau portofolio dan impor laporan broker dalam bentuk PDF. Owl-bot menjawab pertanyaan, tetapi hanya dengan angka yang ada sumbernya."
+            },
+            {
+              "title": "Freemium & Premium",
+              "body": "Akun gratis bisa membaca 5 artikel lengkap dan 3 analisis saham per hari. Setiap akun terverifikasi mendapat trial Premium 7 hari."
             }
           ],
           "stories": [
@@ -1028,14 +1384,54 @@
           ],
           "gallery": [
             {
+              "src": "projects/ifc-news/market.webp",
+              "alt": "Meja pasar IFC News dalam mode terang: IHSG, rupiah, dan emas di atas grafik IHSG dan saham terpopuler",
+              "caption": "Meja pasar dalam mode terang."
+            },
+            {
+              "src": "projects/ifc-news/home.webp",
+              "alt": "Hero beranda IFC News: berita, saham, dan portofoliomu di satu tempat",
+              "caption": "Beranda: cari saham apa pun, atau mulai dari satu berita dalam tiga bahasa."
+            },
+            {
+              "src": "projects/ifc-news/home-stream.webp",
+              "alt": "Bab News Stream di beranda: satu berita dalam bahasa Indonesia, Inggris, dan Mandarin",
+              "caption": "Satu berita, tiga bahasa: bab News Stream di beranda."
+            },
+            {
               "src": "projects/ifc-news/news-stream.webp",
-              "alt": "News stream IFC News dengan ringkasan dan sentimen AI",
-              "caption": "News Stream — ringkasan AI, sentimen, dan data fundamental di setiap berita."
+              "alt": "News Stream dengan ringkasan AI, sentimen, dan ticker terkait",
+              "caption": "News Stream: ringkasan AI, sentimen, dan ticker terkait di setiap berita."
+            },
+            {
+              "src": "projects/ifc-news/article.webp",
+              "alt": "Halaman artikel dengan ringkasan AI dan batas baca untuk akun gratis",
+              "caption": "Artikel: ringkasan AI di awal, dengan batas baca harian untuk akun gratis."
+            },
+            {
+              "src": "projects/ifc-news/stocks.webp",
+              "alt": "Halaman Indonesian Stocks dengan skor AI, filter, dan pengurutan",
+              "caption": "Saham Indonesia, diberi skor oleh AI."
             },
             {
               "src": "projects/ifc-news/weekly-analysis.webp",
-              "alt": "Halaman Weekly Analysis IFC News dengan headline AI, ringkasan mingguan, dan sinyal sentimen investor",
-              "caption": "Weekly Analysis — headline AI, ringkasan mingguan, dan sinyal investor."
+              "alt": "Halaman Weekly Analysis dengan headline AI, ringkasan mingguan, dan sinyal investor",
+              "caption": "Analisis Mingguan: headline AI, ringkasan, dan sinyal investor."
+            },
+            {
+              "src": "projects/ifc-news/sectors.webp",
+              "alt": "Halaman Sector News Impact dengan berita yang dikelompokkan ke sebelas sektor",
+              "caption": "Dampak berita per sektor."
+            },
+            {
+              "src": "projects/ifc-news/trending.webp",
+              "alt": "Halaman Trending dengan ticker yang paling sering disebut pekan ini",
+              "caption": "Ticker yang sedang tren pekan ini."
+            },
+            {
+              "src": "projects/ifc-news/premium.webp",
+              "alt": "Halaman Premium dengan paket Free, Bulanan Rp50.000, dan Tahunan Rp500.000",
+              "caption": "Paket: Gratis, Rp50.000 per bulan, atau Rp500.000 per tahun."
             },
             {
               "src": "projects/ifc-news/search-console.webp",
@@ -1051,6 +1447,26 @@
               "src": "projects/ifc-news/team.webp",
               "alt": "Tim IFC News dalam sesi kerja",
               "caption": "Sesi kerja bersama tim IFC News."
+            }
+          ],
+          "flows": [
+            {
+              "title": "Dari headline ke wawasan",
+              "steps": [
+                "Banyak sumber",
+                "Ringkasan & sentimen AI",
+                "Indonesia, Inggris, Mandarin",
+                "Tertaut ke saham & sektor",
+                "Feed-mu"
+              ]
+            },
+            {
+              "title": "Freemium",
+              "steps": [
+                "Akun gratis",
+                "Trial Premium 7 hari",
+                "Premium bulanan atau tahunan"
+              ]
             }
           ]
         },
@@ -1102,6 +1518,190 @@
                 "**Siklus pengembangan** menjadi lebih terstruktur.",
                 "**Kebutuhan** menjadi lebih mudah divalidasi."
               ]
+            }
+          ]
+        },
+        {
+          "slug": "satglow-store",
+          "category": "E-commerce · Kecantikan",
+          "tagline": "Body care sesuai zodiakmu, dijual langsung.",
+          "summary": "Toko online milik Satellite of Glow sendiri: belanja berdasarkan zodiak, lihat ongkir sebelum membayar, bayar lewat Midtrans, dan lacak pesanan. Stok ditahan saat checkout sehingga tidak ada overselling.",
+          "description": "Sebelum toko ini ada, Satellite of Glow hanya berjualan lewat marketplace. Satglow Store adalah toko milik brand sendiri: pelanggan menemukan zodiaknya, checkout dalam tiga langkah dengan ongkir yang tampil sebelum membayar, lalu memantau pesanan sampai tiba. Tim mengelola pesanan, stok, tarif ongkir, promosi, dan konten dari satu back office. Toko ini bisa memakai stoknya sendiri atau membaca stok dari gudang e-commerce di Satglow ERP.",
+          "roleDetail": "Mengelola kebutuhan, prioritas, dan delivery toko, dari katalog dan checkout hingga integrasi dengan Satglow ERP.",
+          "coverAlt": "Katalog Satglow Store dalam mode gelap: pencarian, filter kategori dan zodiak di atas shower gel Suds Of",
+          "modules": [
+            {
+              "title": "Belanja berdasarkan zodiak",
+              "body": "Pencari zodiak dengan dua belas zodiak beserta tanggalnya, filter kategori dan zodiak, serta dua koleksi: body lotion I Am Zodiac dan shower gel Suds Of."
+            },
+            {
+              "title": "Checkout tanpa kejutan",
+              "body": "Tiga langkah: data diri, alamat, pembayaran. Kode pos mengisi kelurahan, kecamatan, kota, dan provinsi, dan subtotal, diskon, ongkir, serta total tampil sebelum pelanggan membayar. Checkout yang belum selesai tersimpan."
+            },
+            {
+              "title": "Pembayaran & pelacakan pesanan",
+              "body": "Pembayaran lewat Midtrans, dikonfirmasi dengan webhook bertanda tangan. Setiap halaman pesanan menampilkan status, estimasi pengiriman, dan link pembayaran, serta bisa mengecek ulang pembayaran kapan saja."
+            },
+            {
+              "title": "Stok yang tidak bisa oversell",
+              "body": "Barang ditahan saat checkout, lalu dikunci atau dilepas, dan batch yang paling cepat kedaluwarsa dikirim lebih dulu. Produk tidak bisa tayang sebelum nomor BPOM, barcode, zodiak, dan masa simpannya terisi."
+            },
+            {
+              "title": "Back office",
+              "body": "Dashboard berisi pendapatan, pesanan per status, dan stok menipis. Tim memproses dan mengirim pesanan, mencetak packing slip, mengimpor produk dari CSV dengan uji coba dulu, dan mengatur ongkir per provinsi dan kota."
+            },
+            {
+              "title": "Tiga bahasa, siap ERP",
+              "body": "Bahasa Indonesia, Inggris, dan Mandarin Sederhana, dalam mode terang atau gelap. Dalam mode ERP, stok diambil dari Satglow ERP dan tim masuk dengan akun ERP mereka."
+            }
+          ],
+          "flows": [
+            {
+              "title": "Siklus pesanan",
+              "steps": [
+                "Temukan zodiakmu",
+                "Masukkan ke tas",
+                "Alamat & ongkir",
+                "Bayar lewat Midtrans",
+                "Dikemas & dikirim",
+                "Selesai"
+              ]
+            }
+          ],
+          "gallery": [
+            {
+              "src": "projects/satglow-store/home.webp",
+              "alt": "Beranda Satglow Store dengan banner Let Yourself Spark dan promosi shower gel Suds Of",
+              "caption": "Beranda, dengan banner kampanye yang bergantian."
+            },
+            {
+              "src": "projects/satglow-store/shelf.webp",
+              "alt": "Rak produk dengan tab All, Bath & Body, Fragrance, dan Hair Care",
+              "caption": "Rak produk di beranda, per kategori."
+            },
+            {
+              "src": "projects/satglow-store/zodiac-finder.webp",
+              "alt": "Shop by sign: dua belas kotak zodiak beserta periode tanggalnya",
+              "caption": "Pencari zodiak: mulai dari tanggal lahirmu."
+            },
+            {
+              "src": "projects/satglow-store/products.webp",
+              "alt": "Halaman semua produk dengan pencarian, urutan, chip kategori, dan chip zodiak",
+              "caption": "Semua produk, bisa difilter per kategori dan zodiak."
+            },
+            {
+              "src": "projects/satglow-store/collection.webp",
+              "alt": "Koleksi I Am Zodiac: dua belas body lotion, satu untuk tiap zodiak",
+              "caption": "Koleksi I Am Zodiac."
+            },
+            {
+              "src": "projects/satglow-store/product.webp",
+              "alt": "Halaman I Am Aries Body Lotion dengan harga, status stok, jumlah, Add to bag, dan Buy now",
+              "caption": "Halaman produk. Buy now langsung menuju checkout."
+            },
+            {
+              "src": "projects/satglow-store/product-details.webp",
+              "alt": "Sorotan dan detail produk: bahan utama, batu kelahiran, periode zodiak, dan barcode",
+              "caption": "Sorotan dan detail: bahan, batu kelahiran, periode zodiak, barcode."
+            },
+            {
+              "src": "projects/satglow-store/home-zh.webp",
+              "alt": "Beranda toko dalam bahasa Mandarin Sederhana",
+              "caption": "Toko yang sama dalam bahasa Mandarin Sederhana."
+            },
+            {
+              "src": "projects/satglow-store/product-dark.webp",
+              "alt": "Halaman produk body lotion Aries dalam mode gelap",
+              "caption": "Mode gelap."
+            },
+            {
+              "src": "projects/satglow-store/mobile.webp",
+              "alt": "Tiga layar ponsel: beranda, pencari zodiak, dan halaman produk",
+              "caption": "Di ponsel, dengan navigasi di bagian bawah."
+            }
+          ]
+        },
+        {
+          "slug": "satellite-of-glow",
+          "category": "Kecantikan · Situs brand",
+          "tagline": "Situs brand untuk body care berbasis zodiak.",
+          "summary": "Landing page dan katalog untuk brand body care lokal yang mencocokkan body lotion, shower gel, dan parfum dengan zodiakmu, lalu mengarahkan pembeli ke Shopee, Tokopedia, dan Blibli.",
+          "description": "Satellite of Glow adalah brand body care Indonesia yang dibangun di sekitar zodiak: dua belas body lotion untuk tiap zodiak, empat shower gel untuk empat elemen, dan delapan parfum. Situs ini adalah pintu depan brand. Isinya cerita brand, halaman untuk setiap produk, artikel dalam bahasa Indonesia dan Inggris, serta rekrutmen reseller. Situs ini tidak berjualan sendiri: setiap tombol Purchase mengarah ke toko marketplace brand, dan layanan pelanggan berjalan lewat WhatsApp.",
+          "roleDetail": "Mengelola kebutuhan, prioritas, dan delivery situs brand, berdampingan dengan Satglow Store dan ERP.",
+          "coverAlt": "Beranda Satellite of Glow: Let Yourself Spark, dengan seluruh lini body lotion dan shower gel zodiak di padang bunga",
+          "modules": [
+            {
+              "title": "Katalog zodiak & elemen",
+              "body": "Dua belas body lotion zodiak, empat shower gel elemen, dan delapan parfum, masing-masing punya halaman sendiri berisi periode tanggal, bahan utama, batu kelahiran, dan nomor BPOM, dengan warna khas zodiaknya."
+            },
+            {
+              "title": "Corong ke marketplace",
+              "body": "Situs ini tidak berjualan sendiri. Setiap tombol Purchase membuka toko Shopee atau Tokopedia brand, footer menambahkan Blibli, dan tombol WhatsApp untuk layanan pelanggan ada di setiap halaman."
+            },
+            {
+              "title": "Perpustakaan artikel untuk pencarian",
+              "body": "Daftar artikel bahasa Indonesia dan Inggris yang terpisah, seputar perawatan kulit, aroma, dan zodiak. Setiap artikel punya judul dan meta description sendiri, dan situs ini punya sitemap."
+            },
+            {
+              "title": "Program reseller",
+              "body": "Halaman reseller dengan form kualifikasi: provinsi, sudah punya toko atau belum, online atau offline, dan rentang budget. Pendaftaran masuk ke daftar admin yang bisa diekspor ke Excel."
+            },
+            {
+              "title": "CMS admin",
+              "body": "Tim menerbitkan artikel, mengganti konten beranda, dan menjadwalkan popup kampanye berdasarkan tanggal. Setiap pengunjung melihat popup paling banyak sekali sehari."
+            }
+          ],
+          "flows": [
+            {
+              "title": "Perjalanan pelanggan",
+              "steps": [
+                "Instagram, TikTok, atau pencarian",
+                "Artikel atau halaman produk",
+                "Temukan zodiakmu",
+                "Shopee, Tokopedia, atau Blibli"
+              ]
+            }
+          ],
+          "gallery": [
+            {
+              "src": "projects/satellite-of-glow/whats-new.webp",
+              "alt": "Bagian What's New berisi postingan Instagram shower gel Suds Of",
+              "caption": "What's New: postingan Instagram terbaru, di bawah hero."
+            },
+            {
+              "src": "projects/satellite-of-glow/about.webp",
+              "alt": "Blok About di atas padang bunga: 12 body lotion zodiak, 4 shower gel elemen, dan 8 parfum",
+              "caption": "Cerita brand: 12 body lotion zodiak, 4 shower gel elemen, 8 parfum."
+            },
+            {
+              "src": "projects/satellite-of-glow/zodiac-lotion.webp",
+              "alt": "Halaman I Am Aries Body Lotion dengan periode tanggal, batu kelahiran, bahan utama, serta tombol Shopee dan Tokopedia",
+              "caption": "Halaman body lotion zodiak: periode tanggal, batu kelahiran, bahan, nomor BPOM, dan tombol ke marketplace."
+            },
+            {
+              "src": "projects/satellite-of-glow/element-wash.webp",
+              "alt": "Halaman Fire Blast Shower Gel untuk Aries, Leo, dan Sagittarius",
+              "caption": "Shower gel elemen, dipasangkan dengan tiga zodiak api."
+            },
+            {
+              "src": "projects/satellite-of-glow/perfume.webp",
+              "alt": "Halaman gelap eau de parfum Segreto dengan tagline bergaya tulisan tangan",
+              "caption": "Setiap parfum punya halaman gelap dan ceritanya sendiri."
+            },
+            {
+              "src": "projects/satellite-of-glow/articles.webp",
+              "alt": "Daftar artikel bahasa Indonesia dengan empat kartu artikel dan paginasi",
+              "caption": "Perpustakaan artikel bahasa Indonesia. Artikel bahasa Inggris punya daftar sendiri."
+            },
+            {
+              "src": "projects/satellite-of-glow/reseller.webp",
+              "alt": "Halaman reseller: body lotion zodiak pertama di Indonesia, terjual lebih dari 12.000 pcs dalam 4 hari di Jakarta X Beauty 2022",
+              "caption": "Halaman reseller dibuka dengan capaian brand di Jakarta X Beauty 2022."
+            },
+            {
+              "src": "projects/satellite-of-glow/mobile.webp",
+              "alt": "Tiga layar ponsel: beranda, halaman body lotion Aries, dan sebuah artikel",
+              "caption": "Di ponsel: beranda, halaman produk, dan artikel."
             }
           ]
         },
@@ -1281,51 +1881,112 @@
         {
           "slug": "kato-report",
           "category": "AI · Fasilitas kampus",
-          "tagline": "Laporan toilet yang langsung sampai ke petugas kebersihan.",
-          "summary": "Aplikasi laporan toilet kampus untuk UPI Tasikmalaya: mahasiswa memindai QR di pintu untuk melapor, petugas kebersihan menuntaskan laporan, dan chatbot AI menjawab pertanyaan seputar data.",
-          "description": "Aplikasi web untuk Universitas Pendidikan Indonesia Kampus Tasikmalaya. Mahasiswa melaporkan toilet yang kotor atau rusak cukup dengan memindai kode QR di pintunya, tanpa login dan tanpa nama. Laporan langsung sampai ke petugas kebersihan, status setiap laporan terbuka untuk umum, dan pengawas bisa bertanya ke chatbot AI tentang data dengan bahasa sehari-hari. Singkatnya, sistem ini kurang lebih seperti JakLapor di aplikasi JAKI, tetapi untuk lingkungan kampus.",
-          "roleDetail": "Merancang produk untuk tiga peran — mahasiswa, petugas kebersihan, dan pengawas — dari alur pelaporan lewat QR hingga analitik AI.",
-          "coverAlt": "Beranda Kato Report: pilih peran sebagai mahasiswa, petugas kebersihan, atau pengawas",
+          "tagline": "Laporan kebersihan kampus yang langsung sampai ke petugas kebersihan.",
+          "summary": "Aplikasi kebersihan kampus untuk UPI Tasikmalaya: siapa pun memindai kode QR untuk melapor, AI memilah laporannya, petugas kebersihan menuntaskannya dengan bukti foto, dan pengawas bertanya ke chatbot AI tentang datanya.",
+          "description": "Aplikasi web untuk Universitas Pendidikan Indonesia Kampus Tasikmalaya. Siapa pun bisa melaporkan tempat yang kotor atau fasilitas yang rusak cukup dengan memindai kode QR di lokasi, tanpa login. AI menentukan kategori dan prioritas, laporan langsung sampai ke petugas kebersihan, dan laporan hanya bisa ditutup dengan foto hasil kerja. Status setiap laporan terbuka untuk umum. Pengawas melihat kondisi seluruh kampus di dashboard dan bisa bertanya ke chatbot AI dengan bahasa sehari-hari. Singkatnya, sistem ini kurang lebih seperti JakLapor di aplikasi JAKI, tetapi untuk lingkungan kampus.",
+          "roleDetail": "Merancang produk untuk tiga peran — pelapor, petugas kebersihan, dan pengawas — dan menulis PRD-nya, dari alur pelaporan lewat QR hingga analitik AI.",
+          "coverAlt": "Beranda Kato Report: pilih peran sebagai pelapor atau petugas kebersihan, tanpa perlu akun",
           "modules": [
             {
               "title": "Lapor lewat QR, tanpa login",
-              "body": "Setiap pintu toilet punya stiker QR yang langsung membuka form laporan untuk toilet tersebut. Peta gedung dan pilihan lantai menjadi cadangan jika stiker hilang atau rusak."
+              "body": "Setiap lokasi punya stiker QR yang langsung membuka form laporan untuk titik tersebut. Peta gedung dan pilihan lantai menjadi cadangan jika stiker hilang, dan foto hanya bisa diambil dari kamera langsung, bukan galeri."
             },
             {
-              "title": "Antrean petugas kebersihan",
-              "body": "Petugas memilih namanya, melihat laporan yang menunggu beserta prioritas dan kategorinya, lalu mencatat toilet yang sudah dibersihkan."
+              "title": "Triase AI yang tidak menghambat",
+              "body": "AI menentukan kategori dan prioritas setelah laporan tersimpan: tinggi jika berbahaya atau tidak bisa dipakai. Jika AI gagal, laporan tetap masuk dan bisa dianalisis ulang dengan satu klik."
+            },
+            {
+              "title": "Antrean & tugas harian petugas",
+              "body": "Petugas masuk, mengambil laporan, dan menutupnya dengan foto bukti. Foto tugas harian dicap nama, area, waktu, dan GPS, dan foto lama atau yang sudah dipakai ditolak."
             },
             {
               "title": "Pelacakan publik & leaderboard",
-              "body": "Setiap laporan dan statusnya terbuka untuk siapa saja, bisa difilter berdasarkan status dan prioritas. Leaderboard mengurutkan pelapor berdasarkan laporan yang benar-benar ditindaklanjuti."
+              "body": "Setiap laporan punya linimasa status yang terbuka untuk umum, bisa difilter per status dan prioritas. Papan publik hanya menampilkan ringkasan AI, tanpa kata-kata pelapor, foto, atau nama petugas."
             },
             {
-              "title": "Chatbot AI atas data",
-              "body": "Pengawas bertanya dengan bahasa sehari-hari, misalnya gedung dengan laporan terbanyak atau rata-rata waktu penyelesaian. AI hanya melihat agregat dari database, bukan teks keluhan mentah."
+              "title": "Kato Bot",
+              "body": "Bertanya dengan bahasa sehari-hari, misalnya gedung paling sibuk atau rata-rata waktu penyelesaian. AI hanya bisa menjalankan empat kueri agregat yang disetujui dan tidak pernah melihat isi keluhan mentah."
+            },
+            {
+              "title": "Dashboard pengawas",
+              "body": "Grafik, ringkasan AI harian pukul 17.00, log aktivitas yang tidak bisa dihapus, akun petugas, stiker QR siap cetak, serta ekspor Excel, PDF, dan CSV."
             }
           ],
           "flows": [
             {
-              "title": "Alur laporan",
+              "title": "Siklus laporan",
               "steps": [
-                "Pindai QR di pintu",
-                "Lapor",
-                "Antrean petugas",
-                "Dibersihkan & selesai",
+                "Pindai QR",
+                "Lapor dengan foto langsung",
+                "AI menentukan kategori & prioritas",
+                "Petugas menuntaskan, dengan bukti",
                 "Status publik"
               ]
             }
           ],
           "gallery": [
             {
-              "src": "projects/kato-report/building-map-dark.webp",
-              "alt": "Peta gedung UPI Tasikmalaya dengan huruf tiap gedung",
-              "caption": "Peta gedung dan pilihan lantai, untuk toilet yang stiker QR-nya hilang."
+              "src": "projects/kato-report/mobile-report-flow.webp",
+              "alt": "Tiga layar ponsel: form laporan dari QR, linimasa status laporan, dan Kato Bot",
+              "caption": "Di ponsel: lapor dari QR, pantau statusnya, tanya Kato Bot."
             },
             {
-              "src": "projects/kato-report/report-list-dark.webp",
-              "alt": "Halaman laporan masuk: 3 dari 4 laporan selesai dengan kartu laporan prioritas rendah dan sedang",
-              "caption": "Pelacak laporan publik dengan filter status dan prioritas."
+              "src": "projects/kato-report/reports.webp",
+              "alt": "Papan laporan publik dengan prioritas, status, dan kategori di setiap laporan",
+              "caption": "Papan publik hanya menampilkan ringkasan AI dari setiap laporan."
+            },
+            {
+              "src": "projects/kato-report/chatbot.webp",
+              "alt": "Kato Bot terbuka di atas beranda dengan contoh pertanyaan",
+              "caption": "Kato Bot menjawab hanya dari data agregat."
+            },
+            {
+              "src": "projects/kato-report/building-map.webp",
+              "alt": "Form laporan dengan peta gedung UPI Tasikmalaya dan pilihan lantai",
+              "caption": "Peta gedung dan pilihan lantai, untuk titik yang stiker QR-nya hilang."
+            },
+            {
+              "src": "projects/kato-report/mobile-public.webp",
+              "alt": "Tiga layar ponsel: beranda, papan laporan publik, dan peta gedung",
+              "caption": "Beranda, papan publik, dan peta gedung di ponsel."
+            }
+          ],
+          "metrics": [
+            {
+              "value": "35 dari 39",
+              "label": "Kebutuhan fungsional selesai"
+            },
+            {
+              "label": "Lokasi kampus dengan kode QR"
+            },
+            {
+              "label": "Peran: pelapor, petugas, pengawas"
+            }
+          ],
+          "stories": [
+            {
+              "title": "Laporan yang sampai ke petugas, dan pekerjaan yang bisa dicek",
+              "challenge": [
+                "Keluhan tentang fasilitas kampus **jarang sampai ke petugas kebersihan**.",
+                "Klaim bahwa sebuah tempat **sudah dibersihkan tidak bisa dicek**.",
+                "Laporan kerja harian dikirim lewat **WhatsApp**, tempat **foto lama bisa diakui sebagai foto baru**."
+              ],
+              "responsibilities": [
+                "Menulis **PRD** dan merancang produk untuk **tiga peran**.",
+                "Menetapkan **aturan untuk AI**: apa yang diputuskan, apa yang dilihat, dan apa yang terjadi saat gagal.",
+                "Menyusun roadmap dan **menguji setiap alur** sebelum rilis."
+              ],
+              "initiatives": [
+                "**Tanpa login untuk melapor**, karena dinding registrasi mematikan adopsi.",
+                "**Hanya foto dari kamera langsung**, dan laporan tidak bisa ditutup tanpa **foto bukti**.",
+                "**Mengganti putusan AI atas foto** dengan deskripsi AI, setelah terlalu sering menolak pekerjaan yang asli.",
+                "Menjaga **Kato Bot tetap pada data agregat**: empat kueri yang disetujui, tanpa keluhan mentah, nama petugas hanya untuk pengawas."
+              ],
+              "impact": [
+                "**35 dari 39** kebutuhan fungsional selesai; 1 sebagian, 3 masih rencana.",
+                "Berkembang dari toilet ke **seluruh lokasi kampus**, 29 di antaranya dengan kode QR sendiri.",
+                "Didukung **tes end-to-end dan API dengan Playwright** yang berjalan dengan AI tiruan."
+              ]
             }
           ]
         }

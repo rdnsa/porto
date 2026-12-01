@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { type PointerEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import type { Moment } from "../../shared/types";
+import type { GalleryImage, Moment } from "../../shared/types";
 import { media } from "../lib/media";
 import { useT } from "../lib/prefs";
 import { useBodyScrollLock } from "../lib/useBodyScrollLock";
@@ -54,12 +54,13 @@ export function Moments({ moments }: { moments: Moment[] }) {
   );
 }
 
-function Viewer({
+/** Full-screen image viewer, also used by the case-study gallery. */
+export function Viewer({
   moments,
   index,
   onChange,
 }: {
-  moments: Moment[];
+  moments: GalleryImage[];
   index: number | null;
   onChange: (index: number | null) => void;
 }) {

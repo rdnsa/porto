@@ -5,6 +5,7 @@ import { media } from "../lib/media";
 import { useBodyScrollLock } from "../lib/useBodyScrollLock";
 import { useT } from "../lib/prefs";
 import { useDialog } from "../lib/useDialog";
+import { Viewer } from "./Moments";
 import { Preferences } from "./Preferences";
 import { Rich } from "./ui";
 
@@ -28,6 +29,7 @@ export function CaseStudy({
 }) {
   const t = useT();
   const [current, setCurrent] = useState(project);
+  const [viewing, setViewing] = useState<number | null>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const open = project !== null;
@@ -38,6 +40,7 @@ export function CaseStudy({
   useEffect(() => {
     if (!project) return;
     setCurrent(project);
+    setViewing(null);
     scroller.current?.scrollTo({ top: 0 });
     const previous = document.title;
     document.title = `${project.name} — ${owner}`;
@@ -200,14 +203,21 @@ export function CaseStudy({
                   {t("case.behindTheWork")}
                 </h2>
                 <div className="mt-10 grid gap-5 md:grid-cols-2">
-                  {current.gallery.map((image) => (
+                  {current.gallery.map((image, i) => (
                     <figure key={image.src} className="rounded-card bg-gallery-white p-3 sm:p-4">
-                      <img
-                        src={media(image.src)}
-                        alt={image.alt}
-                        loading="lazy"
-                        className="aspect-[2/1] w-full rounded-[18px] object-cover object-[50%_30%]"
-                      />
+                      <button
+                        type="button"
+                        onClick={() => setViewing(i)}
+                        aria-label={t("moments.view", { caption: image.caption ?? image.alt })}
+                        className="group block w-full cursor-zoom-in overflow-hidden rounded-[18px]"
+                      >
+                        <img
+                          src={media(image.src)}
+                          alt={image.alt}
+                          loading="lazy"
+                          className="aspect-[2/1] w-full object-cover object-[50%_30%] transition-transform duration-700 ease-out-quint group-hover:scale-[1.03]"
+                        />
+                      </button>
                       {image.caption && (
                         <figcaption className="px-2 pb-1 pt-4 text-body-sm text-slate">{image.caption}</figcaption>
                       )}
@@ -237,6 +247,8 @@ export function CaseStudy({
           )}
         </article>
       </div>
+      {/* Outside the sliding sheet: its transform would pin the viewer's fixed layer to the sheet. */}
+      <Viewer moments={current.gallery} index={viewing} onChange={setViewing} />
     </div>
   );
 }
