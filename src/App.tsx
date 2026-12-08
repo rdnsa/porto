@@ -64,6 +64,7 @@ export default function App() {
             owner={profile.fullName}
             profileUrl={socials.find((s) => s.url.includes("scholar.google."))?.url ?? null}
           />
+          <Quote id="quoteTan" />
           <Quote />
           <Contact profile={profile} socials={socials} />
         </main>

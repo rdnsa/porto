@@ -15,6 +15,9 @@ const jobs = [
   { key: "profile/portrait-cutout.webp", from: "portrait-cutout.png", width: 1024, quality: 88, alpha: true },
   { key: "education/graduation.webp", from: "graduation.jpg", width: 1600, quality: 80 },
   { key: "about/itb-gig-economy.webp", from: "pdf/itb-event.png", width: 1600, quality: 78 },
+  // Quote chapter backdrops, both picked by the owner: Tan Malaka portrait (public domain), Luffy.
+  { key: "quotes/tan-malaka-portrait.webp", from: "quotes/tan-malaka-portrait.png", quality: 85 },
+  { key: "quotes/luffy-hat.webp", from: "quotes/luffy-hat.png", quality: 80 },
   // Live-site captures (Dec 2026): 2x screenshots already cropped to 2:1, the shape the case-study gallery shows.
   // IFC News is in dark mode with the sign-up popup and tutorials dismissed; Kato Report in its dark default.
   ...shots("ifc-news", ["market-dark", "market", "home", "home-stream", "news-stream", "article", "stocks", "weekly-analysis", "sectors", "trending", "premium"]),

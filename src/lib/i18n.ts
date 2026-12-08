@@ -101,6 +101,8 @@ const en = {
   "research.profile": "Google Scholar profile ›",
   "quote.text": "If the path is too easy, you might be on the wrong one.",
   "quote.by": "Monkey D. Luffy, One Piece",
+  "quoteTan.text": "Terbentur, terbentur, terbentuk.",
+  "quoteTan.by": "Tan Malaka",
   "footer.rights": "All rights reserved.",
   "footer.backToTop": "Back to top",
 };
@@ -207,6 +209,8 @@ export const MESSAGES: Record<Locale, Record<MessageKey, string>> = {
     "research.profile": "Profil Google Scholar ›",
     "quote.text": "Jika jalannya terlalu mudah, mungkin kamu berada di jalan yang salah.",
     "quote.by": "Monkey D. Luffy, One Piece",
+    "quoteTan.text": "Terbentur, terbentur, terbentuk.",
+    "quoteTan.by": "Tan Malaka",
     "footer.rights": "Hak cipta dilindungi.",
     "footer.backToTop": "Kembali ke atas",
   },
