@@ -338,7 +338,33 @@
   }
 }
 
-/* Reduced motion only stills the photo zoom above and smooth scrolling; the carousel timer, hero
+/* Quote chapter photos: slide in from their own edge, out of focus, and settle as the chapter scrolls in,
+   then keep a slow push-in while it is read. Origin sits on the photo's edge so scaling never opens a gap. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .quote-photo {
+      animation: quote-photo linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes quote-photo {
+  from {
+    transform: translate3d(var(--quote-from, 0), 0, 0) scale(1.18);
+    filter: blur(10px);
+  }
+  45% {
+    transform: none;
+    filter: blur(0);
+  }
+  to {
+    transform: scale(1.07);
+    filter: blur(0);
+  }
+}
+
+/* Reduced motion only stills the photo zoom and quote photos above and smooth scrolling; the carousel timer, hero
    marquee and entrance, scroll reveals and scroll-linked effects always play. */
 @media (prefers-reduced-motion: reduce) {
   html {
