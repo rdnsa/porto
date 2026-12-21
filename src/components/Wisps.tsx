@@ -7,9 +7,9 @@ const LIFE = 450;
 // The tail in three layers, widest first: a soft halo, the body, a white-hot core. Width is a
 // multiple of the tail's size; every layer tapers and fades toward the end of the tail.
 const LAYERS = [
-  { width: 3.2, alpha: 0.12, white: false },
-  { width: 1.4, alpha: 0.35, white: false },
-  { width: 0.45, alpha: 0.9, white: true },
+  { width: 4.2, alpha: 0.15, white: false },
+  { width: 1.8, alpha: 0.45, white: false },
+  { width: 0.6, alpha: 1, white: true },
 ];
 // Sparks shed from the head: how long each lives (ms) and the chance of one per frame of motion.
 const SPARK_LIFE = 700;
@@ -107,7 +107,7 @@ export function Wisps({
       if (head && pen && (!frontCtx || head.front === side)) {
         const fresh = 1 - (now - head.t) / LIFE;
         if (fresh > 0.85) {
-          const r = head.w * 4;
+          const r = head.w * 5;
           const glow = c.createRadialGradient(pen[0], pen[1], 0, pen[0], pen[1], r);
           glow.addColorStop(0, `rgb(255 255 255 / ${0.95 * fresh})`);
           glow.addColorStop(0.25, `rgb(${rgb} / ${0.5 * fresh})`);
@@ -139,7 +139,7 @@ export function Wisps({
         const ny = py + (target[1] - py) * 0.2;
         const dist = Math.hypot(nx - px, ny - py);
         // Faster strokes make a broader tail; the width eases so it swells and narrows smoothly.
-        width += (Math.min(9, 2.5 + dist * 0.5) - width) * 0.15;
+        width += (Math.min(11, 3.2 + dist * 0.55) - width) * 0.15;
         crossing(nx, ny);
         if (dist > 0.3) {
           pieces.push({ x0: px, y0: py, x1: nx, y1: ny, ux: -(ny - py) / dist, uy: (nx - px) / dist, w: width, t: now, front: inFront });

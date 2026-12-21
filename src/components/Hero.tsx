@@ -162,8 +162,8 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
         {/* The sky darkens with the moon as you scroll. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[var(--sky-edge)]"
-          style={{ opacity: v("var(--hp, 0) * 0.75") }}
+          className="pointer-events-none absolute inset-0 bg-[var(--eclipse-sky)]"
+          style={{ opacity: v("min(0.9, var(--hp, 0) * 1.6)") }}
         />
         {/* A soft glow that trails the cursor across the sky. */}
         <div
@@ -228,7 +228,7 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
           </div>
           <Moon
             ref={moon}
-            className="absolute left-1/2 top-1/2 size-[46%] -translate-x-1/2 -translate-y-1/2"
+            className="absolute left-1/2 top-1/2 size-[54%] -translate-x-1/2 -translate-y-1/2"
             style={{
               // Scrolling dims the moon where it hangs: its light and bloom fall as the shade crosses it.
               filter: `brightness(${v("1 - var(--hp, 0) * 0.55")})`,
@@ -293,7 +293,7 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-gallery-white"
-          style={{ opacity: v("min(0.8, var(--hp, 0) * 2 - 1.1)") }}
+          style={{ opacity: v("min(0.8, var(--hp, 0) * 3 - 2.2)") }}
         />
       </div>
     </section>

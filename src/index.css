@@ -95,14 +95,16 @@
   --gutter: 24px;
   --content: 1180px;
   /* Hero sky: centre glow → edge. */
-  --sky-glow: #ffffff;
-  --sky-mid: #dbe2ec;
+  --sky-glow: #fffaf0;
+  --sky-mid: #dde5ef;
   --sky-edge: #b9c3d1;
   --star: rgb(120 145 205 / 0.35);
-  --wisp: 70 90 130;
+  --wisp: 245 175 70;
   --star-dot: #ffffff;
   --star-glow: rgb(200 214 255 / 0.8);
-  --moon-shade: rgb(150 162 190 / 0.85);
+  --moon-shade: #000;
+  /* A solar eclipse turns the day sky dark, not just dimmer. */
+  --eclipse-sky: #0b0e16;
   --node: #ffffff;
   color-scheme: light;
 }
@@ -124,6 +126,7 @@
   --star: rgb(255 255 255 / 0.55);
   --wisp: 200 214 255;
   --moon-shade: rgb(8 11 22 / 0.92);
+  --eclipse-sky: var(--sky-edge);
   --star-dot: #ffffff;
   --star-glow: rgb(200 214 255 / 0.8);
   --color-apple-blue: #2997ff;
@@ -278,7 +281,7 @@
   animation: marquee 30s linear infinite;
 }
 .tools-marquee .marquee {
-  animation-duration: 60s;
+  animation-duration: 28s;
 }
 /* Every other row runs the other way (here, not as a utility: this unlayered shorthand would override it). */
 .tools-marquee .marquee:nth-child(even) {
@@ -477,15 +480,29 @@
   border-radius: 9999px;
   background: var(--moon-shade);
   filter: blur(6px);
-  translate: calc((1.1 - var(--hp, 0) * 0.95) * 100%) 0;
+  translate: calc((1.1 - min(1, var(--hp, 0) / 0.6) * 0.95) * 100%) 0;
 }
 /* The moon's light: a tight white bloom and a wide blue one that washes the sky around it. */
 .moon {
   overflow: hidden;
   box-shadow:
-    0 0 16px 2px rgb(235 242 255 / 0.85),
-    0 0 90px 24px rgb(170 195 255 / 0.5),
-    0 0 260px 110px rgb(120 150 225 / 0.26);
+    0 0 14px 4px rgb(255 255 255 / 0.95),
+    0 0 50px 18px rgb(205 222 255 / 0.75),
+    0 0 140px 60px rgb(130 165 245 / 0.5),
+    0 0 320px 160px rgb(100 135 225 / 0.3);
+}
+/* Light sky: the moon becomes the sun. A white-hot face warming to gold at the rim, and a warm
+   glow that spreads far into the sky. The scroll shade (::after) then reads as a solar eclipse. */
+:root:not([data-theme="dark"]) .moon {
+  background: radial-gradient(circle at 50% 48%, #fffdf6 0%, #fff4cf 42%, #ffd978 78%, #ffbf47 100%);
+  box-shadow:
+    0 0 22px 6px rgb(255 247 220 / 0.95),
+    0 0 80px 26px rgb(255 214 120 / 0.65),
+    0 0 220px 90px rgb(255 190 90 / 0.32),
+    0 0 420px 180px rgb(255 220 160 / 0.22);
+}
+:root:not([data-theme="dark"]) .moon svg {
+  display: none;
 }
 .scroll-cue {
   transform-origin: top;
