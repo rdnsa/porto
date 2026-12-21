@@ -108,10 +108,10 @@
       "title": "SDLC",
       "kind": "tools",
       "items": [
-        "Waterfall",
+        "Agile",
         "Scrum",
-        "RAD",
-        "Agile"
+        "Waterfall",
+        "RAD"
       ]
     }
   ],
