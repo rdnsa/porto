@@ -6,6 +6,7 @@ import {
   type ReactNode,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -22,8 +23,9 @@ const DRAG_THRESHOLD = 6;
 /**
  * DESIGN.md "Highlights Stage": a Studio Mist band with a sideways run of 28px media cards, the
  * current one centred on screen (the side padding is half the viewport minus half a card).
- * Advances on its own (paused while hovered, focused, dragged or off-screen), swipes on touch,
- * drags with a mouse, and answers the arrow keys.
+ * Advances on its own (paused while focused, dragged or off-screen), swipes on touch,
+ * drags with a mouse, and answers the arrow keys. Endless: the cards are laid out three times and,
+ * once scrolling settles in an outer copy, it jumps unseen to the same card in the middle copy.
  */
 export function Work({ projects, onOpen }: { projects: Project[]; onOpen: (slug: string) => void }) {
   const t = useT();
@@ -35,46 +37,65 @@ export function Work({ projects, onOpen }: { projects: Project[]; onOpen: (slug:
   // which lags behind mid-glide (so spamming Next used to keep re-aiming at the same slide).
   const target = useRef<number | null>(null);
   const [index, setIndex] = useState(0);
-  const [atEnd, setAtEnd] = useState(false);
+  const n = projects.length;
+  const mod = (slide: number) => ((slide % n) + n) % n;
   // Always starts playing (every 2s); the pause button is there for anyone who wants it still.
   const [playing, setPlaying] = useState(true);
-  const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [inView, setInView] = useState(false);
-  const running = playing && !hovered && !focused && !dragging && inView;
+  const running = playing && !focused && !dragging && inView;
 
   const step = () => (scroller.current?.querySelector("article")?.offsetWidth ?? 0) + GAP;
 
+  // Absolute slide across all three copies.
+  const slideAt = () => Math.round((scroller.current?.scrollLeft ?? 0) / Math.max(step(), 1));
+
   const sync = useCallback(() => {
+    const slide = target.current ?? slideAt();
+    setIndex(((slide % n) + n) % n);
+  }, [n]);
+
+  // Settled in the first or last copy: jump by one copy, onto an identical card, so it never runs out.
+  const recenter = useCallback(() => {
     const node = scroller.current;
-    if (!node) return;
-    if (target.current !== null) {
-      setIndex(target.current);
-      setAtEnd(target.current === projects.length - 1);
-      return;
-    }
-    const end = node.scrollLeft >= node.scrollWidth - node.clientWidth - 4;
-    setAtEnd(end);
-    setIndex(end ? projects.length - 1 : Math.round(node.scrollLeft / Math.max(step(), 1)));
-  }, [projects.length]);
+    if (!node || target.current !== null || drag.current.active) return;
+    const slide = slideAt();
+    const shift = slide < n ? n : slide >= 2 * n ? -n : 0;
+    if (!shift) return;
+    node.style.scrollSnapType = "none";
+    node.scrollLeft += shift * step();
+    node.style.scrollSnapType = "";
+  }, [n]);
+
+  // Start on the first project of the middle copy.
+  useLayoutEffect(() => {
+    const node = scroller.current;
+    if (node) node.scrollLeft = n * step();
+    setIndex(0);
+  }, [n]);
 
   useEffect(() => {
     const node = scroller.current;
     if (!node) return;
     let frame = 0;
+    let idle = 0;
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(sync);
+      // Native swipes and snaps: wait until the scroll has come to rest before jumping.
+      clearTimeout(idle);
+      idle = window.setTimeout(recenter, 150);
     };
     node.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(idle);
       node.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [sync]);
+  }, [sync, recenter]);
 
   // Only count down while the carousel is actually on screen and the tab is visible.
   useEffect(() => {
@@ -100,16 +121,16 @@ export function Work({ projects, onOpen }: { projects: Project[]; onOpen: (slug:
   const go = (slide: number) => {
     const node = scroller.current;
     if (!node) return;
-    const clamped = Math.max(0, Math.min(projects.length - 1, slide));
+    const clamped = Math.max(0, Math.min(3 * n - 1, slide));
     const continuing = target.current !== null;
     target.current = clamped;
-    setIndex(clamped);
-    setAtEnd(clamped === projects.length - 1);
+    setIndex(mod(clamped));
     cancelGlide.current();
     cancelGlide.current = glideScroll(node, clamped * step(), {
       continuing,
       onDone: () => {
         target.current = null;
+        recenter();
         sync();
       },
     });
@@ -123,8 +144,8 @@ export function Work({ projects, onOpen }: { projects: Project[]; onOpen: (slug:
   useEffect(() => () => cancelGlide.current(), []);
 
   // Where the next step starts from: the glide's destination while one is running.
-  const current = () => target.current ?? index;
-  const advance = () => go(atEnd ? 0 : current() + 1);
+  const current = () => target.current ?? slideAt();
+  const advance = () => go(current() + 1);
 
   const openCase = (event: MouseEvent, slug: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
@@ -219,18 +240,17 @@ export function Work({ projects, onOpen }: { projects: Project[]; onOpen: (slug:
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           onClickCapture={onClickCapture}
-          onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
-          onPointerLeave={() => setHovered(false)}
           onFocus={() => setFocused(true)}
           onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setFocused(false)}
           className={`no-scrollbar mt-12 flex snap-x px-[calc(50%-min(42vw,200px))] sm:px-[calc(50%-200px)] snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-2 focus-visible:outline-offset-8 lg:mt-16 ${dragging ? "cursor-grabbing select-none" : "md:cursor-grab"}`}
         >
-          {projects.map((project, i) => (
+          {[...projects, ...projects, ...projects].map((project, i) => (
             <ProjectCard
-              key={project.slug}
+              key={`${Math.floor(i / n)}-${project.slug}`}
               project={project}
-              position={i + 1}
-              total={projects.length}
+              position={mod(i) + 1}
+              total={n}
+              clone={i < n || i >= 2 * n}
               interactive={!dragging}
               onOpen={openCase}
             />
@@ -239,7 +259,7 @@ export function Work({ projects, onOpen }: { projects: Project[]; onOpen: (slug:
       </Reveal>
 
       <div className="page mt-8 flex items-center justify-center gap-3">
-        <CarouselButton label={t("work.previous")} disabled={index === 0} onClick={() => go(current() - 1)} className="hidden sm:grid">
+        <CarouselButton label={t("work.previous")} onClick={() => go(current() - 1)} className="hidden sm:grid">
           <ChevronLeft size={20} strokeWidth={2} />
         </CarouselButton>
         <div className="flex h-11 items-center gap-2.5 rounded-[36px] bg-[rgba(210,210,215,0.64)] px-5 backdrop-blur-md dark:bg-[rgba(66,66,69,0.72)]">
@@ -247,7 +267,7 @@ export function Work({ projects, onOpen }: { projects: Project[]; onOpen: (slug:
             <button
               key={project.slug}
               type="button"
-              onClick={() => go(i)}
+              onClick={() => go(current() - mod(current()) + i)}
               aria-label={t("work.show", { name: project.name })}
               aria-current={i === index ? "true" : undefined}
               className={`relative h-2 overflow-hidden rounded-full transition-all duration-500 ease-out-quint before:absolute before:-inset-3 before:content-[''] ${i === index ? "w-8 bg-black/20 dark:bg-white/20" : "w-2 bg-black/25 hover:bg-black/40 dark:bg-white/30 dark:hover:bg-white/50"}`}
@@ -255,7 +275,7 @@ export function Work({ projects, onOpen }: { projects: Project[]; onOpen: (slug:
               {i === index &&
                 (playing ? (
                   <span
-                    key={`${index}-${atEnd}`}
+                    key={index}
                     onAnimationEnd={advance}
                     className="dot-fill absolute inset-0 rounded-full bg-black/60 dark:bg-white/85"
                     style={{ animationPlayState: running ? "running" : "paused", ["--dot-duration" as string]: `${SLIDE_MS}ms` }}
@@ -266,7 +286,7 @@ export function Work({ projects, onOpen }: { projects: Project[]; onOpen: (slug:
             </button>
           ))}
         </div>
-        <CarouselButton label={t("work.next")} disabled={atEnd} onClick={() => go(current() + 1)} className="hidden sm:grid">
+        <CarouselButton label={t("work.next")} onClick={() => go(current() + 1)} className="hidden sm:grid">
           <ChevronRight size={20} strokeWidth={2} />
         </CarouselButton>
         <CarouselButton

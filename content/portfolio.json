@@ -105,28 +105,13 @@
       ]
     },
     {
-      "title": "Toolkit",
+      "title": "SDLC",
       "kind": "tools",
       "items": [
+        "Waterfall",
         "Scrum",
         "RAD",
-        "Jira",
-        "Confluence",
-        "Notion",
-        "GitHub Projects",
-        "SQL",
-        "Laravel",
-        "Docker",
-        "Redis",
-        "Go",
-        "Python",
-        "TypeScript",
-        "Cloudflare Workers",
-        "MongoDB",
-        "PostgreSQL",
-        "React",
-        "Lark",
-        "Vite"
+        "Agile"
       ]
     }
   ],
@@ -1272,7 +1257,7 @@
           ]
         },
         {
-          "title": "Perangkat"
+          "title": "SDLC"
         }
       ],
       "projects": [

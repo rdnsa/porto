@@ -13,6 +13,7 @@ import { Journey } from "./components/Journey";
 import { Moments } from "./components/Moments";
 import { Quote } from "./components/Quote";
 import { Research } from "./components/Research";
+import { Tools } from "./components/Tools";
 import { Work } from "./components/Work";
 import { localize } from "../shared/localize";
 import { usePreferences } from "./lib/prefs";
@@ -51,6 +52,7 @@ export default function App() {
           <About profile={profile} />
           <Impact stats={portfolio.stats} />
           <Ownership skills={portfolio.skills} role={profile.role} tagline={profile.tagline} />
+          <Tools />
           <Work projects={portfolio.projects} onOpen={(slug) => route.open(slug)} />
           <Journey experience={portfolio.experience} />
           <Moments moments={portfolio.moments} />

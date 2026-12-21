@@ -36,11 +36,16 @@ export function Ownership({ skills, role, tagline }: { skills: SkillGroup[]; rol
 
         {tools.map((group) => (
           <Reveal key={group.title} className="mt-10 border-t border-hairline-silver pt-6">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:gap-10">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-10">
               <h3 className="text-body font-semibold">{group.title}</h3>
-              <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-body text-slate">
+              <ul className="flex flex-wrap gap-2.5">
                 {group.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li
+                    key={item}
+                    className="rounded-full bg-pricing-blue/10 px-4 py-1.5 text-body font-medium text-apple-blue dark:bg-apple-blue/15"
+                  >
+                    {item}
+                  </li>
                 ))}
               </ul>
             </div>

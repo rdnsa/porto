@@ -20,6 +20,7 @@ export function ProjectCard({
   position,
   total,
   interactive,
+  clone = false,
   onOpen,
 }: {
   project: Project;
@@ -27,6 +28,8 @@ export function ProjectCard({
   total: number;
   /** False while the carousel is being dragged: no hover lift. */
   interactive: boolean;
+  /** A copy laid out only so the carousel can loop: hidden from screen readers and the tab order. */
+  clone?: boolean;
   onOpen: (event: MouseEvent, slug: string) => void;
 }) {
   const t = useT();
@@ -36,6 +39,7 @@ export function ProjectCard({
   return (
     <article
       aria-roledescription="slide"
+      aria-hidden={clone || undefined}
       aria-label={t("work.slideLabel", { index: position, total, name: project.name })}
       className={`group relative flex h-[520px] w-[84vw] max-w-[400px] shrink-0 snap-center flex-col overflow-hidden rounded-card transition-transform duration-500 ease-out-quint sm:h-[580px] sm:w-[400px] short:h-[440px] ${dark ? "bg-black text-white dark:bg-[#2a2a2c]" : "bg-gallery-white text-ink"} ${interactive ? "hover:-translate-y-1" : ""}`}
     >
@@ -49,6 +53,7 @@ export function ProjectCard({
           href={`/work/${project.slug}`}
           onClick={(event) => onOpen(event, project.slug)}
           draggable={false}
+          tabIndex={clone ? -1 : undefined}
           className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-pricing-blue py-2.5 pl-5 pr-4 text-[15px] leading-none tracking-normal text-white transition-colors duration-300 after:absolute after:inset-0 after:content-[''] group-hover:bg-[#0077ed]"
         >
           {t("work.viewCase")}

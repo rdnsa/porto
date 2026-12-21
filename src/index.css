@@ -257,6 +257,18 @@
 .marquee {
   animation: marquee 30s linear infinite;
 }
+.tools-marquee .marquee {
+  animation-duration: 60s;
+}
+/* Every other row runs the other way (here, not as a utility: this unlayered shorthand would override it). */
+.tools-marquee .marquee:nth-child(even) {
+  animation-direction: reverse;
+}
+.tool-logo {
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
 
 /*
  * Scroll reveal for the sections below the hero. It runs every time an element enters the
