@@ -98,10 +98,12 @@
   --sky-glow: #ffffff;
   --sky-mid: #dbe2ec;
   --sky-edge: #b9c3d1;
-  --star: rgb(13 15 19 / 0.35);
+  --star: rgb(120 145 205 / 0.35);
   --wisp: 70 90 130;
-  --star-dot: rgb(40 52 80 / 0.7);
-  --star-glow: rgb(70 90 130 / 0.35);
+  --star-dot: #ffffff;
+  --star-glow: rgb(200 214 255 / 0.8);
+  --moon-shade: rgb(150 162 190 / 0.85);
+  --node: #ffffff;
   color-scheme: light;
 }
 
@@ -121,6 +123,7 @@
   --sky-edge: #07080a;
   --star: rgb(255 255 255 / 0.55);
   --wisp: 200 214 255;
+  --moon-shade: rgb(8 11 22 / 0.92);
   --star-dot: #ffffff;
   --star-glow: rgb(200 214 255 / 0.8);
   --color-apple-blue: #2997ff;
@@ -304,14 +307,17 @@
 .reveal-stagger > * {
   opacity: 0;
   transform: translateY(var(--reveal-y));
+  filter: blur(12px);
   transition:
     opacity 0.8s var(--ease-out-quint),
-    transform 0.8s var(--ease-out-quint);
+    transform 0.8s var(--ease-out-quint),
+    filter 0.9s var(--ease-out-quint);
 }
 .reveal[data-visible],
 .reveal-stagger[data-visible] > * {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 .reveal[data-visible] {
   transition-delay: var(--reveal-delay, 0ms);
@@ -398,18 +404,40 @@
   position: absolute;
   border-radius: 9999px;
   background: var(--star-dot);
-  animation: star-twinkle ease-in-out infinite alternate;
+  animation: star-twinkle ease-in-out infinite;
 }
 .star-bright {
-  box-shadow: 0 0 6px 1px var(--star-glow);
+  box-shadow:
+    0 0 6px 1px var(--star-glow),
+    0 0 16px 4px color-mix(in srgb, var(--star-glow) 45%, transparent);
 }
+/* Light sky: a dot of light vanishes on a pale ground and a halo turns it into a blot, so here each
+   star is a small four-point glint instead, drawn in a soft periwinkle. */
+:root:not([data-theme="dark"]) .star {
+  background: rgb(118 142 212 / 0.85);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.7 7.6 16.4 11.3 24 12 16.4 12.7 12.7 16.4 12 24 11.3 16.4 7.6 12.7 0 12 7.6 11.3 11.3 7.6 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  scale: 4.5;
+  box-shadow: none;
+}
+:root:not([data-theme="dark"]) .star-bright {
+  background: rgb(98 126 210);
+  scale: 5.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+  }
+}
+/* Each star's life: fades in, shines, blinks once, goes out and stays dark a while, then returns.
+   Stars are staggered (Stars.tsx), so some are always gone and the field keeps changing. */
 @keyframes star-twinkle {
-  from {
-    opacity: var(--low, 0.3);
-  }
-  to {
-    opacity: 1;
-  }
+  0%, 100% { opacity: 0; }
+  12% { opacity: 1; }
+  40% { opacity: 0.85; }
+  43% { opacity: 0.1; }
+  46% { opacity: 1; }
+  62% { opacity: 1; }
+  74% { opacity: 0; }
 }
 @keyframes twinkle {
   from { opacity: 0.55; }
@@ -430,7 +458,7 @@
   height: 9px;
   margin: -4.5px 0 0 -4.5px;
   border-radius: 9999px;
-  background: var(--color-ink);
+  background: var(--node, var(--color-ink));
   box-shadow: 0 0 14px 4px rgb(150 175 235 / 0.55);
   /* Undo the ring's spin and the plane's tilt, so the node faces the viewer as a round dot. */
   animation: orbit-face linear infinite;
@@ -439,25 +467,21 @@
   from { transform: rotateZ(0deg) rotateZ(16deg) rotateX(calc(-1 * var(--tilt, 64deg))); }
   to { transform: rotateZ(-360deg) rotateZ(16deg) rotateX(calc(-1 * var(--tilt, 64deg))); }
 }
-/* The cursor position, eased: registered so a transition on the hero stage can glide it. */
-@property --mx {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-@property --my {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-.hero-stage {
-  transition:
-    --mx 0.9s var(--ease-out-quint),
-    --my 0.9s var(--ease-out-quint);
-}
 
+/* Scroll shade (Hero sets --hp, 0 → 1): a soft dark disc slides in across the moon from the right,
+   eclipse-like, and stops short of covering it, leaving a thin lit crescent. */
+.moon::after {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  border-radius: 9999px;
+  background: var(--moon-shade);
+  filter: blur(6px);
+  translate: calc((1.1 - var(--hp, 0) * 0.95) * 100%) 0;
+}
 /* The moon's light: a tight white bloom and a wide blue one that washes the sky around it. */
 .moon {
+  overflow: hidden;
   box-shadow:
     0 0 16px 2px rgb(235 242 255 / 0.85),
     0 0 90px 24px rgb(170 195 255 / 0.5),
@@ -486,4 +510,11 @@
 .dot-fill {
   transform-origin: left;
   animation: dot-fill var(--dot-duration, 5s) linear both;
+}
+
+/* Theme switch (prefs.tsx): the new snapshot is clipped open by script; no default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

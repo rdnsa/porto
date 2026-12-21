@@ -44,19 +44,33 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
   const section = useRef<HTMLElement>(null);
   useScrollVar(section, heroProgress, "--hp");
 
-  // The cursor, as --mx/--my in -1…1 from the stage's centre; the transitions below do the easing.
+  // The cursor, as --mx/--my in -1…1 from the stage's centre. Eased per frame toward the pointer
+  // (a CSS transition restarts on every pointermove and stutters), and asleep once it arrives.
   const stage = useRef<HTMLDivElement>(null);
+  const moon = useRef<HTMLDivElement>(null);
+  const wispsFront = useRef<HTMLCanvasElement>(null);
+  const cursor = useRef({ x: 0, y: 0, tx: 0, ty: 0, frame: 0 });
+  const glide = () => {
+    const c = cursor.current;
+    c.x += (c.tx - c.x) * 0.1;
+    c.y += (c.ty - c.y) * 0.1;
+    stage.current?.style.setProperty("--mx", c.x.toFixed(4));
+    stage.current?.style.setProperty("--my", c.y.toFixed(4));
+    c.frame = Math.abs(c.tx - c.x) + Math.abs(c.ty - c.y) > 0.0005 ? requestAnimationFrame(glide) : 0;
+  };
+  const aim = (x: number, y: number) => {
+    const c = cursor.current;
+    c.tx = x;
+    c.ty = y;
+    if (!c.frame) c.frame = requestAnimationFrame(glide);
+  };
   const follow = (event: PointerEvent) => {
     const node = stage.current;
     if (!node || event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = node.getBoundingClientRect();
-    node.style.setProperty("--mx", (((event.clientX - rect.left) / rect.width) * 2 - 1).toFixed(3));
-    node.style.setProperty("--my", (((event.clientY - rect.top) / rect.height) * 2 - 1).toFixed(3));
+    aim(((event.clientX - rect.left) / rect.width) * 2 - 1, ((event.clientY - rect.top) / rect.height) * 2 - 1);
   };
-  const rest = () => {
-    stage.current?.style.setProperty("--mx", "0");
-    stage.current?.style.setProperty("--my", "0");
-  };
+  const rest = () => aim(0, 0);
 
   // --tilt is shared with the nodes, which turn back by the same angle so they stay round.
   const tilt = {
@@ -145,6 +159,12 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
             "radial-gradient(ellipse 80% 70% at 50% 38%, var(--sky-glow), var(--sky-mid) 45%, var(--sky-edge) 100%)",
         }}
       >
+        {/* The sky darkens with the moon as you scroll. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[var(--sky-edge)]"
+          style={{ opacity: v("var(--hp, 0) * 0.75") }}
+        />
         {/* A soft glow that trails the cursor across the sky. */}
         <div
           aria-hidden
@@ -165,7 +185,7 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
           <Stars />
         </div>
 
-        <Wisps className="blur-[0.4px]" />
+        <Wisps className="blur-[0.4px]" moon={moon} front={wispsFront} />
 
         {/* The system. */}
         <div
@@ -173,11 +193,11 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
           className="anim-fade-in absolute left-1/2 top-[40%] size-[min(96vw,74svh)] [perspective:1400px]"
           style={{
             animationDuration: "2s",
-            translate: `-50% ${v("-50% - var(--hp, 0) * 8svh")}`,
+            translate: "-50% -50%",
           }}
         >
           <div
-            className="absolute inset-0 transition-transform duration-1000 ease-out-quint"
+            className="absolute inset-0"
             style={{
               transformStyle: "preserve-3d",
               transform:
@@ -207,10 +227,11 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
             </div>
           </div>
           <Moon
-            className="absolute left-1/2 top-1/2 size-[46%] -translate-x-1/2 -translate-y-1/2 transition-transform duration-1000 ease-out-quint"
+            ref={moon}
+            className="absolute left-1/2 top-1/2 size-[46%] -translate-x-1/2 -translate-y-1/2"
             style={{
-              scale: v("1 - var(--hp, 0) * 0.25"),
-              opacity: v("1 - var(--hp, 0) * 0.9"),
+              // Scrolling dims the moon where it hangs: its light and bloom fall as the shade crosses it.
+              filter: `brightness(${v("1 - var(--hp, 0) * 0.55")})`,
               transform: "translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px))",
             }}
           />
@@ -227,6 +248,9 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
             </span>
           ))}
         </div>
+
+        {/* The shooting star's passes in front of the moon are drawn here, above the system. */}
+        <canvas ref={wispsFront} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full blur-[0.4px]" />
 
         <div
           className="absolute inset-x-0 bottom-[24svh] px-6 text-center"

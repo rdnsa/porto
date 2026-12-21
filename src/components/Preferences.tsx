@@ -31,7 +31,10 @@ export function Preferences({ className = "", style }: { className?: string; sty
       </div>
       <button
         type="button"
-        onClick={toggleTheme}
+        onClick={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+        }}
         aria-label={t(theme === "dark" ? "prefs.toLight" : "prefs.toDark")}
         className="grid size-8 place-items-center rounded-full text-ink transition-[background-color,transform] duration-300 hover:bg-ink/10 active:scale-90"
       >

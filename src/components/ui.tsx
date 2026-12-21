@@ -95,10 +95,13 @@ export function SectionHeading({
   return (
     <Reveal stagger>
       {kicker && <p className={`text-kicker ${tone === "dark" ? "text-cream/60" : "text-slate"}`}>{kicker}</p>}
-      <h2 id={id} className={`text-headline ${kicker ? "mt-3" : ""} max-w-[24ch]`}>
-        {title}
-        {aside && <span className={tone === "dark" ? "text-cream/45" : "text-steel"}> {aside}</span>}
-      </h2>
+      <ScrollWords
+        id={id}
+        lead={title}
+        muted={aside}
+        mutedClassName={tone === "dark" ? "text-cream/45" : "text-steel"}
+        className={`text-headline ${kicker ? "mt-3" : ""} max-w-[24ch]`}
+      />
     </Reveal>
   );
 }
@@ -134,18 +137,20 @@ const readingProgress = (rect: DOMRect, viewportHeight: number) =>
   (viewportHeight * 0.9 - rect.top) / (rect.height + viewportHeight * 0.4);
 
 /**
- * A headline that "reads itself" as you scroll: words brighten one after another, the way
- * Apple pages light up long statements. `muted` words finish in Steel grey instead of Ink.
+ * A headline that "reads itself" as you scroll: words sharpen out of a blur and brighten one after
+ * another. `muted` words finish in a quieter colour (Steel grey unless told otherwise).
  */
 export function ScrollWords({
   id,
   lead,
   muted = "",
+  mutedClassName = "text-steel",
   className = "",
 }: {
   id?: string;
   lead: string;
   muted?: string;
+  mutedClassName?: string;
   className?: string;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -162,8 +167,11 @@ export function ScrollWords({
       {words.map(({ word, muted: isMuted }, i) => (
         <span
           key={i}
-          className={isMuted ? "text-steel" : undefined}
-          style={{ opacity: `clamp(0.15, calc(var(--p, 1) * ${steps} - ${i}), 1)` }}
+          className={isMuted ? mutedClassName : undefined}
+          style={{
+            opacity: `clamp(0.15, calc(var(--p, 1) * ${steps} - ${i}), 1)`,
+            filter: `blur(calc((1 - clamp(0, var(--p, 1) * ${steps} - ${i}, 1)) * 12px))`,
+          }}
         >
           {word}
           {i < words.length - 1 ? " " : ""}

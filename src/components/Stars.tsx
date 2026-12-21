@@ -24,9 +24,8 @@ export function Stars({ count = 140, seed = 7 }: { count?: number; seed?: number
         top: rand() * 100,
         size: bright ? 2 + rand() * 1.4 : 0.8 + rand() * 1.2,
         bright,
-        duration: 2.5 + rand() * 4,
-        delay: -rand() * 6,
-        low: 0.15 + rand() * 0.35,
+        duration: 5 + rand() * 7,
+        delay: -rand() * 12,
       };
     });
   }, [count, seed]);
@@ -45,7 +44,6 @@ export function Stars({ count = 140, seed = 7 }: { count?: number; seed?: number
               height: s.size,
               animationDuration: `${s.duration}s`,
               animationDelay: `${s.delay}s`,
-              "--low": s.low,
             } as React.CSSProperties
           }
         />

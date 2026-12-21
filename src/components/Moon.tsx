@@ -1,14 +1,22 @@
-import { useId } from "react";
+import { type Ref, useId } from "react";
 
 /**
  * A bright full moon, drawn rather than photographed: a pale disc, soft grey "seas" and a scatter
  * of small craters from two noise layers, and a faint darkening toward the limb. The bloom around
  * it comes from the .moon class.
  */
-export function Moon({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
+export function Moon({
+  className = "",
+  style,
+  ref,
+}: {
+  className?: string;
+  style?: React.CSSProperties;
+  ref?: Ref<HTMLDivElement>;
+}) {
   const id = useId().replace(/:/g, "");
   return (
-    <div aria-hidden className={`moon rounded-full ${className}`} style={style}>
+    <div ref={ref} aria-hidden className={`moon rounded-full ${className}`} style={style}>
       <svg viewBox="0 0 200 200" className="block size-full">
         <defs>
           <radialGradient id={`${id}-disc`} cx="46%" cy="42%" r="62%">
