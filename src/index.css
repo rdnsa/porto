@@ -6,64 +6,80 @@
 /* Follows the site's own light/dark toggle (data-theme on <html>), not the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Host Grotesk (SIL OFL 1.1), self-hosted. */
+@font-face {
+  font-family: "Host Grotesk";
+  src: url(/fonts/host-grotesk-latin-ext.woff2) format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Host Grotesk";
+  src: url(/fonts/host-grotesk-latin.woff2) format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /*
- * Design tokens — DESIGN.md (Apple style reference) is the primary system; the hero keeps the
- * structure, motion and timings of the editorial marquee brief. SF Pro renders on Apple devices,
- * Helvetica Neue ME (webfont) everywhere else. No Inter/Roboto.
+ * Design tokens — a night-sky studio look: near-black canvases, steel-blue glow, glass chrome and
+ * large medium-weight Host Grotesk. These are the light ("day") values; [data-theme="dark"] below
+ * swaps them in place, and dark is the default.
  */
 @theme {
-  --color-gallery-white: #ffffff;
-  --color-studio-mist: #f5f5f7;
-  --color-paper-frost: #fafafc;
-  --color-hairline-silver: #d6d6d6;
-  --color-control-gray: #e6e6e8;
-  --color-ink: #1d1d1f;
-  --color-slate: #707070;
-  --color-steel: #86868b;
+  --color-gallery-white: #f3f5f8;
+  --color-studio-mist: #e3e8ef;
+  --color-paper-frost: #fafbfc;
+  --color-hairline-silver: #cdd3dc;
+  --color-control-gray: #dce1e8;
+  --color-ink: #0d0f13;
+  --color-slate: #5a616e;
+  --color-steel: #8a909b;
   --color-apple-blue: #0066cc;
   --color-apple-blue-dark: #2997ff;
   --color-pricing-blue: #0071e3;
   --color-launch-orange: #b64400;
   --color-cream: #efeee9;
 
-  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue ME", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue ME", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-text);
 
   /* Type scale (DESIGN.md), fluid where the reference jumps between breakpoints. */
   --text-display: clamp(2.75rem, 1.55rem + 4.6vw, 5rem);
   --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.015em;
-  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 500;
   --text-headline: clamp(2.25rem, 1.75rem + 1.9vw, 3rem);
   --text-headline--line-height: 1.08;
-  --text-headline--letter-spacing: -0.005em;
-  --text-headline--font-weight: 600;
+  --text-headline--letter-spacing: -0.025em;
+  --text-headline--font-weight: 500;
   --text-title: 1.75rem;
   --text-title--line-height: 1.14;
-  --text-title--letter-spacing: 0.007em;
-  --text-title--font-weight: 600;
+  --text-title--letter-spacing: -0.015em;
+  --text-title--font-weight: 500;
   --text-subtitle: 1.5rem;
   --text-subtitle--line-height: 1.17;
-  --text-subtitle--letter-spacing: 0.009em;
-  --text-subtitle--font-weight: 600;
+  --text-subtitle--letter-spacing: -0.01em;
+  --text-subtitle--font-weight: 500;
   --text-lead: 1.3125rem;
   --text-lead--line-height: 1.38;
   --text-lead--letter-spacing: 0.011em;
   --text-kicker: 1.3125rem;
   --text-kicker--line-height: 1.19;
   --text-kicker--letter-spacing: 0.011em;
-  --text-kicker--font-weight: 600;
+  --text-kicker--font-weight: 500;
   --text-nav-title: 1.1875rem;
   --text-nav-title--line-height: 1.21;
   --text-nav-title--letter-spacing: 0.012em;
-  --text-nav-title--font-weight: 600;
+  --text-nav-title--font-weight: 500;
   --text-body: 1.0625rem;
   --text-body--line-height: 1.47;
-  --text-body--letter-spacing: -0.022em;
+  --text-body--letter-spacing: -0.005em;
   --text-body-sm: 0.875rem;
   --text-body-sm--line-height: 1.43;
-  --text-body-sm--letter-spacing: -0.016em;
+  --text-body-sm--letter-spacing: 0em;
   --text-control: 0.75rem;
   --text-control--line-height: 1.33;
   --text-control--letter-spacing: -0.01em;
@@ -77,21 +93,36 @@
 
 :root {
   --gutter: 24px;
-  --content: 1080px;
+  --content: 1180px;
+  /* Hero sky: centre glow → edge. */
+  --sky-glow: #ffffff;
+  --sky-mid: #dbe2ec;
+  --sky-edge: #b9c3d1;
+  --star: rgb(13 15 19 / 0.35);
+  --wisp: 70 90 130;
+  --star-dot: rgb(40 52 80 / 0.7);
+  --star-glow: rgb(70 90 130 / 0.35);
   color-scheme: light;
 }
 
 /* Dark theme: set on <html> by the head script / PreferencesProvider. The tokens swap in place,
    so most components need no dark: classes; those that use literal colours add them. */
 :root[data-theme="dark"] {
-  --color-gallery-white: #000000;
-  --color-studio-mist: #161617;
-  --color-paper-frost: #1d1d1f;
-  --color-hairline-silver: #424245;
-  --color-control-gray: #333336;
-  --color-ink: #f5f5f7;
-  --color-slate: #a1a1a6;
-  --color-steel: #6e6e73;
+  --color-gallery-white: #07080a;
+  --color-studio-mist: #0f1115;
+  --color-paper-frost: #171a1f;
+  --color-hairline-silver: #2b2f36;
+  --color-control-gray: #23262c;
+  --color-ink: #f2f3f5;
+  --color-slate: #a3a8b2;
+  --color-steel: #686d77;
+  --sky-glow: #4d5f8c;
+  --sky-mid: #243250;
+  --sky-edge: #07080a;
+  --star: rgb(255 255 255 / 0.55);
+  --wisp: 200 214 255;
+  --star-dot: #ffffff;
+  --star-glow: rgb(200 214 255 / 0.8);
   --color-apple-blue: #2997ff;
   --color-launch-orange: #ff9f45;
   color-scheme: dark;
@@ -105,7 +136,6 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
     scroll-padding-top: 88px;
   }
   body {
@@ -204,16 +234,6 @@
     opacity: 1;
   }
 }
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(4vh) scale(1.03);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -243,9 +263,6 @@
 
 .anim-fade-in {
   animation: fade-in 1.2s ease-out both;
-}
-.anim-rise-in {
-  animation: rise-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .anim-fade-up {
   animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -314,19 +331,6 @@
   transition: none;
 }
 
-/* Carousel timer: the active dot fills while autoplay counts down (DESIGN.md Carousel Playback Control). */
-@keyframes dot-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-.dot-fill {
-  transform-origin: left;
-  animation: dot-fill var(--dot-duration, 5s) linear both;
-}
 
 /* Media that settles into place as it scrolls in, Apple-style. Progressive: browsers without
    scroll-driven animations simply show the image at rest. */
@@ -376,10 +380,110 @@
   }
 }
 
-/* Reduced motion only stills the photo zoom and quote photos above and smooth scrolling; the carousel timer, hero
-   marquee and entrance, scroll reveals and scroll-linked effects always play. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+
+/* ---------- Hero sky + orbit ---------- */
+.hero-stars {
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, var(--star), transparent 60%),
+    radial-gradient(1px 1px at 131px 97px, var(--star), transparent 60%),
+    radial-gradient(1.5px 1.5px at 71px 163px, var(--star), transparent 60%),
+    radial-gradient(1px 1px at 199px 13px, var(--star), transparent 60%),
+    radial-gradient(1px 1px at 257px 211px, var(--star), transparent 60%),
+    radial-gradient(1.5px 1.5px at 311px 59px, var(--star), transparent 60%);
+  background-size: 173px 173px, 241px 241px, 317px 317px, 263px 263px, 389px 389px, 433px 433px;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+/* Hero star field (Stars.tsx): each star breathes between its own low and full brightness. */
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--star-dot);
+  animation: star-twinkle ease-in-out infinite alternate;
+}
+.star-bright {
+  box-shadow: 0 0 6px 1px var(--star-glow);
+}
+@keyframes star-twinkle {
+  from {
+    opacity: var(--low, 0.3);
   }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes twinkle {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+.orbit-ring {
+  transform-style: preserve-3d;
+  animation: orbit linear infinite;
+}
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+.orbit-node {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  box-shadow: 0 0 14px 4px rgb(150 175 235 / 0.55);
+  /* Undo the ring's spin and the plane's tilt, so the node faces the viewer as a round dot. */
+  animation: orbit-face linear infinite;
+}
+@keyframes orbit-face {
+  from { transform: rotateZ(0deg) rotateZ(16deg) rotateX(calc(-1 * var(--tilt, 64deg))); }
+  to { transform: rotateZ(-360deg) rotateZ(16deg) rotateX(calc(-1 * var(--tilt, 64deg))); }
+}
+/* The cursor position, eased: registered so a transition on the hero stage can glide it. */
+@property --mx {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --my {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.hero-stage {
+  transition:
+    --mx 0.9s var(--ease-out-quint),
+    --my 0.9s var(--ease-out-quint);
+}
+
+/* The moon's light: a tight white bloom and a wide blue one that washes the sky around it. */
+.moon {
+  box-shadow:
+    0 0 16px 2px rgb(235 242 255 / 0.85),
+    0 0 90px 24px rgb(170 195 255 / 0.5),
+    0 0 260px 110px rgb(120 150 225 / 0.26);
+}
+.scroll-cue {
+  transform-origin: top;
+  animation: scroll-cue 2.2s var(--ease-in-out-quart) infinite;
+}
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Carousel timer: the active dot fills while autoplay counts down (DESIGN.md Carousel Playback Control). */
+@keyframes dot-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.dot-fill {
+  transform-origin: left;
+  animation: dot-fill var(--dot-duration, 5s) linear both;
 }

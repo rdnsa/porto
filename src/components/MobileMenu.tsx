@@ -58,6 +58,7 @@ export function MobileMenu({ open, onClose, socials }: { open: boolean; onClose:
         ref={panel}
         role="dialog"
         aria-modal="true"
+        data-lenis-prevent
         aria-label={t("nav.menu")}
         className={`fixed inset-y-0 right-0 z-40 flex w-[80%] max-w-sm flex-col border-l glass overflow-y-auto px-8 py-10 short:py-6 transition-transform duration-[600ms] ${EASE} ${open ? "translate-x-0" : "translate-x-full"}`}
       >

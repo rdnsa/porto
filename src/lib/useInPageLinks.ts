@@ -1,21 +1,21 @@
 import { useEffect } from "react";
+import { lenis } from "./smooth";
 
 const clearHash = () => {
   if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
 };
 
 function scrollToHash(hash: string) {
-  if (hash === "#top") {
-    window.scrollTo({ top: 0 });
-    return true;
-  }
-  const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-  target?.scrollIntoView();
-  return target !== null;
+  const target = hash === "#top" ? 0 : document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (target === null) return false;
+  if (lenis) lenis.scrollTo(target);
+  else if (target === 0) window.scrollTo({ top: 0 });
+  else target.scrollIntoView();
+  return true;
 }
 
 /**
- * In-page links (#about, #contact, "Back to top"…) scroll smoothly (html's scroll-behavior) without
+ * In-page links (#about, #contact, "Back to top"…) glide there (Lenis) without
  * leaving the fragment in the address bar, so the URL stays clean and a reload starts at the top.
  * A shared link that arrives with a fragment is honoured once the content is on the page, then cleared.
  */

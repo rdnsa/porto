@@ -71,8 +71,6 @@ export function renderDocument(shell: Response, portfolio: Portfolio, meta: Page
   });
 
   const head = [
-    // Relative on purpose: it must match the <img> URL on preview deployments and localhost too.
-    `<link rel="preload" as="image" href="/media/${escapeHtml(portfolio.profile.portraitCutout)}" fetchpriority="high">`,
     meta.image ? `<meta property="og:image:alt" content="${escapeHtml(meta.imageAlt)}">` : "",
     `<script type="application/ld+json">${inlineJson(personSchema(portfolio, site))}</script>`,
   ].join("");

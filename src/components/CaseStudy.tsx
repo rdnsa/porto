@@ -69,6 +69,7 @@ export function CaseStudy({
     >
       <div
         ref={scroller}
+        data-lenis-prevent
         className={`h-full overflow-y-auto overscroll-contain bg-gallery-white transition-transform duration-700 ease-out-quint ${open ? "translate-y-0" : "translate-y-10"}`}
       >
         <div className="sticky top-0 z-10 border-b glass">

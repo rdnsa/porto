@@ -39,14 +39,6 @@ export function Footer({ profile, socials }: { profile: Profile; socials: Social
             {t("footer.backToTop")} <ArrowUp size={14} strokeWidth={1.75} aria-hidden />
           </a>
         </div>
-        {/* Helvetica Neue ME is CC BY 4.0: the credit has to stay on the page while index.html loads it. */}
-        <p className="mt-3 text-[9px] leading-tight text-steel/70">
-          Helvetica Neue ME by{" "}
-          <a href="http://www.onlinewebfonts.com" target="_blank" rel="noreferrer" className="hover:text-ink hover:underline">
-            OnlineWebFonts
-          </a>
-          , CC BY 4.0.
-        </p>
       </div>
     </footer>
   );

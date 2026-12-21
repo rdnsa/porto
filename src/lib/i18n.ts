@@ -18,7 +18,6 @@ const en = {
   "prefs.language": "Language",
   "prefs.toLight": "Switch to light mode",
   "prefs.toDark": "Switch to dark mode",
-  "hero.portraitAlt": "Portrait of {name}",
   "about.kicker": "About",
   "about.role": "Role",
   "about.basedIn": "Based in",
@@ -108,6 +107,7 @@ const en = {
   "quoteTan.by": "Tan Malaka",
   "footer.rights": "All rights reserved.",
   "footer.backToTop": "Back to top",
+  "hero.scroll": "Scroll",
 };
 
 export type MessageKey = keyof typeof en;
@@ -129,7 +129,6 @@ export const MESSAGES: Record<Locale, Record<MessageKey, string>> = {
     "prefs.language": "Bahasa",
     "prefs.toLight": "Ganti ke mode terang",
     "prefs.toDark": "Ganti ke mode gelap",
-    "hero.portraitAlt": "Potret {name}",
     "about.kicker": "Tentang",
     "about.role": "Peran",
     "about.basedIn": "Domisili",
@@ -219,5 +218,6 @@ export const MESSAGES: Record<Locale, Record<MessageKey, string>> = {
     "quoteTan.by": "Tan Malaka",
     "footer.rights": "Hak cipta dilindungi.",
     "footer.backToTop": "Kembali ke atas",
+    "hero.scroll": "Gulir",
   },
 };

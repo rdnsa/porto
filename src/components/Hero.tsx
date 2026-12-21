@@ -1,90 +1,85 @@
-import { type CSSProperties, useRef } from "react";
+import { type CSSProperties, type PointerEvent, useRef } from "react";
 import type { Profile, Social } from "../../shared/types";
-import { media } from "../lib/media";
 import { NAV } from "../lib/nav";
 import { useT } from "../lib/prefs";
 import { useScrollVar } from "../lib/scroll";
+import { Moon } from "./Moon";
 import { Preferences } from "./Preferences";
+import { Stars } from "./Stars";
+import { Wisps } from "./Wisps";
 import { BluePill } from "./ui";
 
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
+// The top bar fades as soon as the scroll starts; LocalNav's capsule takes over once it is gone.
+const chromeExit: CSSProperties = { opacity: "calc(1 - var(--hp, 0) * 4)" };
 
-// 0 while the hero fills the screen, 1 once it has scrolled away.
-const heroProgress = (rect: DOMRect) => -rect.top / rect.height;
+// 0 when the hero starts, 1 when its sticky stage is about to scroll away.
+const heroProgress = (rect: DOMRect, vh: number) => -rect.top / Math.max(1, rect.height - vh);
 
-// Scroll-out choreography: the name drifts up and fades, the portrait settles back, chrome fades first.
-const nameExit: CSSProperties = {
-  transform: "translate3d(0, calc(var(--hp, 0) * -16vh), 0)",
-  opacity: "calc(1 - var(--hp, 0) * 0.9)",
-};
-const portraitExit: CSSProperties = {
-  transform: "translate3d(0, calc(var(--hp, 0) * 6vh), 0) scale(calc(1 - var(--hp, 0) * 0.08))",
-  transformOrigin: "50% 100%",
-};
-const chromeExit: CSSProperties = { opacity: "calc(1 - var(--hp, 0) * 2)" };
+// Orbits, inner to outer: inset of the ring inside the stage, and seconds per revolution.
+const RINGS = [
+  { inset: "16%", seconds: 22 },
+  { inset: "6%", seconds: 34 },
+  { inset: "-8%", seconds: 52 },
+];
+
+// The roadmap the orbits stand for, pinned around the system.
+const MILESTONES = [
+  { label: "Discover", className: "left-[4%] top-[30%]" },
+  { label: "Plan", className: "right-[6%] top-[22%]" },
+  { label: "Build", className: "left-[10%] bottom-[24%]" },
+  { label: "Ship", className: "right-[2%] bottom-[30%]" },
+];
+
+const v = (expr: string) => `calc(${expr})`;
 
 /**
- * One full-viewport composition: gallery canvas, the name scrolling behind a cut-out portrait,
- * index/social chrome up top and a short blurb under a hairline. Layer order:
- * canvas → name + rule (z-10) → portrait (z-20) → header, mobile footer (z-30).
+ * A night sky with a small planetary system at its centre: rings for the stages of a roadmap,
+ * nodes travelling round them. The stage is sticky for a little over two screens; as you scroll the
+ * rings tip flat, the core dims and the sky fades into the page. The top bar is the one the site always had.
  */
 export function Hero({ profile, socials }: { profile: Profile; socials: Social[] }) {
-  const year = new Date().getFullYear();
-  const name = `${profile.firstName} ${profile.lastName} — `;
-  const section = useRef<HTMLElement>(null);
   const t = useT();
+  const year = new Date().getFullYear();
+  const section = useRef<HTMLElement>(null);
   useScrollVar(section, heroProgress, "--hp");
+
+  // The cursor, as --mx/--my in -1…1 from the stage's centre; the transitions below do the easing.
+  const stage = useRef<HTMLDivElement>(null);
+  const follow = (event: PointerEvent) => {
+    const node = stage.current;
+    if (!node || event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = node.getBoundingClientRect();
+    node.style.setProperty("--mx", (((event.clientX - rect.left) / rect.width) * 2 - 1).toFixed(3));
+    node.style.setProperty("--my", (((event.clientY - rect.top) / rect.height) * 2 - 1).toFixed(3));
+  };
+  const rest = () => {
+    stage.current?.style.setProperty("--mx", "0");
+    stage.current?.style.setProperty("--my", "0");
+  };
+
+  // --tilt is shared with the nodes, which turn back by the same angle so they stay round.
+  const tilt = {
+    "--tilt": v("64deg + var(--hp, 0) * 24deg"),
+    transformStyle: "preserve-3d",
+    transform: `rotateX(var(--tilt)) rotateZ(-16deg) scale(${v("1 - var(--hp, 0) * 0.2")})`,
+    opacity: v("1 - var(--hp, 0) * 0.85"),
+  } as CSSProperties;
 
   return (
     <section
       ref={section}
       id="top"
       aria-labelledby="hero-title"
-      className="relative h-[100dvh] min-h-[320px] w-full overflow-hidden"
+      onPointerMove={follow}
+      onPointerLeave={rest}
+      className="relative h-[220svh]"
     >
-      <h1 id="hero-title" className="sr-only">
-        {profile.firstName} {profile.lastName} — {profile.role}
-      </h1>
-
-      <div aria-hidden className="anim-fade-in absolute inset-0 bg-studio-mist" />
-
-      <div
-        aria-hidden
-        className="anim-fade-up absolute inset-x-0 top-[28vh] z-10 overflow-hidden sm:top-[14vh]"
-        style={delay(500)}
+      <header
+        id="hero-nav"
+        style={chromeExit}
+        className="absolute inset-x-0 top-0 z-30 flex items-start justify-between px-6 pt-6 sm:px-10 sm:pt-8 short:pt-5"
       >
-        {/* Two identical halves (two names each, so ultra-wide screens never show a gap). */}
-        <div style={nameExit} className="will-change-transform">
-          <div className="marquee flex w-max whitespace-nowrap font-display text-[16vh] font-semibold leading-none tracking-[-0.045em] text-ink sm:text-[26vh]">
-            {[0, 1, 2, 3].map((i) => (
-              <span key={i}>{name}</span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div
-        aria-hidden
-        className="anim-line absolute inset-x-6 bottom-[6.5rem] z-10 h-px bg-ink sm:inset-x-10 lg:hidden short:!block"
-        style={delay(1200)}
-      />
-
-      {/* Phones size the figure by height (like the name above it), so the head always tucks just
-          under the bottom of the name whatever the screen's shape; wider screens fit it whole. */}
-      <div
-        className="anim-rise-in pointer-events-none absolute inset-x-0 bottom-0 top-[34vh] z-20 flex justify-center sm:top-[8vh]"
-        style={delay(300)}
-      >
-        <img
-          src={media(profile.portraitCutout)}
-          alt={t("hero.portraitAlt", { name: profile.fullName })}
-          fetchPriority="high"
-          style={portraitExit}
-          className="h-full w-auto max-w-none object-contain object-bottom will-change-transform sm:w-full"
-        />
-      </div>
-
-      <header id="hero-nav" style={chromeExit} className="absolute inset-x-0 top-0 z-30 flex items-start justify-between px-6 pt-6 sm:px-10 sm:pt-8 short:pt-5">
         <a href="#top" className="anim-fade-up font-display text-nav-title" style={delay(800)}>
           {profile.lastName}
         </a>
@@ -127,24 +122,10 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
         </div>
       </header>
 
-      {/* Desktop blurb sits under the portrait's layer (z-10), in the corner the figure leaves free —
-          only from lg up; on tablets the figure spans that corner, so they get the capsule below.
-          The hairline is stacked in the same column, so however the text wraps it never runs into it. */}
-      <div style={chromeExit} className="absolute inset-x-0 bottom-0 z-10 hidden flex-col gap-5 px-10 pb-8 text-sm leading-relaxed lg:flex short:!hidden">
-        <div aria-hidden className="anim-line h-px bg-ink" style={delay(1200)} />
-        <p className="anim-fade-up max-w-[55%]" style={delay(1400)}>
-          {profile.role}
-          <br />
-          {profile.tagline}
-          <br />
-          <span className="text-slate">{profile.location}</span>
-        </p>
-      </div>
-
-      {/* Phones and tablets: the figure covers the bottom corners, so the blurb floats over it as a
-          DESIGN.md "Floating Pricing Callout" — white 28px capsule with the blue pill inside. */}
+      {/* Phones and tablets: DESIGN.md "Floating Pricing Callout" at the foot of the first screen,
+          scrolling away with it — glass 28px capsule with the blue pill inside. */}
       <div
-        className="anim-fade-up absolute inset-x-4 bottom-4 z-30 mx-auto flex max-w-md items-center justify-between gap-4 rounded-[28px] border glass py-3 pl-5 pr-3 lg:hidden short:!flex"
+        className="anim-fade-up absolute inset-x-4 top-[calc(100svh-1rem)] z-30 -translate-y-full mx-auto flex max-w-md items-center justify-between gap-4 rounded-[28px] border glass py-3 pl-5 pr-3 lg:hidden short:!flex"
         style={delay(1400)}
       >
         <p className="min-w-0">
@@ -154,6 +135,142 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
         <BluePill href="#contact" className="shrink-0 px-4 py-2">
           {t("nav.letsTalk")}
         </BluePill>
+      </div>
+
+      <div
+        ref={stage}
+        className="hero-stage sticky top-0 h-[100svh] overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 70% at 50% 38%, var(--sky-glow), var(--sky-mid) 45%, var(--sky-edge) 100%)",
+        }}
+      >
+        {/* A soft glow that trails the cursor across the sky. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-[40%] size-[70vmax] rounded-full opacity-40 transition-transform duration-[1400ms] ease-out-quint"
+          style={{
+            background: "radial-gradient(circle, var(--sky-glow), transparent 60%)",
+            transform: "translate(calc(-50% + var(--mx, 0) * 28vw), calc(-50% + var(--my, 0) * 26svh))",
+          }}
+        />
+        {/* Stars drift against the cursor; the system leans toward it — depth by parallax. */}
+        <div
+          aria-hidden
+          className="hero-stars absolute -inset-8 transition-transform duration-[1200ms] ease-out-quint"
+          style={{
+            transform: "translate(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -14px))",
+          }}
+        >
+          <Stars />
+        </div>
+
+        <Wisps className="blur-[0.4px]" />
+
+        {/* The system. */}
+        <div
+          aria-hidden
+          className="anim-fade-in absolute left-1/2 top-[40%] size-[min(96vw,74svh)] [perspective:1400px]"
+          style={{
+            animationDuration: "2s",
+            translate: `-50% ${v("-50% - var(--hp, 0) * 8svh")}`,
+          }}
+        >
+          <div
+            className="absolute inset-0 transition-transform duration-1000 ease-out-quint"
+            style={{
+              transformStyle: "preserve-3d",
+              transform:
+                "translate(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 10px)) rotateY(calc(var(--mx, 0) * 10deg)) rotateX(calc(var(--my, 0) * -8deg))",
+            }}
+          >
+            <div className="absolute inset-0" style={tilt}>
+              {RINGS.map((ring, i) => (
+                <div
+                  key={i}
+                  className="orbit-ring absolute rounded-full border border-ink/10"
+                  style={{
+                    inset: ring.inset,
+                    animationDuration: `${ring.seconds}s`,
+                    animationDelay: `-${i * 7}s`,
+                  }}
+                >
+                  <span
+                    className="orbit-node"
+                    style={{
+                      animationDuration: `${ring.seconds}s`,
+                      animationDelay: `-${i * 7}s`,
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+          <Moon
+            className="absolute left-1/2 top-1/2 size-[46%] -translate-x-1/2 -translate-y-1/2 transition-transform duration-1000 ease-out-quint"
+            style={{
+              scale: v("1 - var(--hp, 0) * 0.25"),
+              opacity: v("1 - var(--hp, 0) * 0.9"),
+              transform: "translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px))",
+            }}
+          />
+          {MILESTONES.map((m, i) => (
+            <span
+              key={m.label}
+              className={`anim-fade-up absolute text-[0.62rem] uppercase tracking-[0.28em] text-ink/45 ${m.className}`}
+              style={{
+                animationDelay: `${900 + i * 150}ms`,
+                opacity: v("1 - var(--hp, 0) * 2"),
+              }}
+            >
+              {m.label}
+            </span>
+          ))}
+        </div>
+
+        <div
+          className="absolute inset-x-0 bottom-[24svh] px-6 text-center"
+          style={{
+            opacity: v("1 - var(--hp, 0) * 2.2"),
+            translate: `0 ${v("var(--hp, 0) * -6svh")}`,
+          }}
+        >
+          <h1
+            id="hero-title"
+            className="anim-fade-up font-display text-[clamp(1.6rem,2.8vw,2.4rem)] font-medium leading-[1.15] tracking-[-0.02em] text-ink"
+            style={{ animationDelay: "500ms" }}
+          >
+            <span className="sr-only">
+              {profile.firstName} {profile.lastName} —{" "}
+            </span>
+            {profile.role}
+          </h1>
+          <p
+            className="anim-fade-up mx-auto mt-3 max-w-[40ch] text-body-sm text-ink/60"
+            style={{ animationDelay: "700ms" }}
+          >
+            {profile.tagline}
+          </p>
+        </div>
+
+        <div
+          aria-hidden
+          className="anim-fade-in absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:flex short:!hidden flex-col items-center gap-2 text-[0.6rem] uppercase tracking-[0.3em] text-ink/45"
+          style={{
+            animationDelay: "1400ms",
+            opacity: v("1 - var(--hp, 0) * 4"),
+          }}
+        >
+          {t("hero.scroll")}
+          <span className="scroll-cue block h-8 w-px bg-ink/40" />
+        </div>
+
+        {/* Night falls: the sky fades into the page as the stage leaves. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gallery-white"
+          style={{ opacity: v("min(0.8, var(--hp, 0) * 2 - 1.1)") }}
+        />
       </div>
     </section>
   );

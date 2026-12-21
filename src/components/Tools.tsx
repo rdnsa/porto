@@ -20,7 +20,6 @@ const TOOLS: [string, string][] = [
   ["Notion", "notion.svg"],
   ["GitHub", "github.svg"],
   ["GitLab", "gitlab.svg"],
-  ["GitHub Projects", "github.svg"],
   ["Figma", "figma.svg"],
   ["draw.io", "diagramsdotnet.svg"],
   ["Google Analytics", "googleanalytics.svg"],

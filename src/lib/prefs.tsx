@@ -4,8 +4,8 @@ import { LOCALES, MESSAGES, type MessageKey } from "./i18n";
 
 type Theme = "light" | "dark";
 
-// Matches the browser chrome to the page canvas (Studio Mist in each theme).
-const THEME_COLOR: Record<Theme, string> = { light: "#f5f5f7", dark: "#161617" };
+// Matches the browser chrome to the page canvas in each theme.
+const THEME_COLOR: Record<Theme, string> = { light: "#f3f5f8", dark: "#07080a" };
 
 function stored<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
   try {
@@ -39,7 +39,7 @@ const PreferencesContext = createContext<Preferences | null>(null);
 /** Language and colour theme, remembered per browser. index.html applies both before first paint. */
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Locale>(() => stored("lang", LOCALES, "en"));
-  const [theme, setTheme] = useState<Theme>(() => stored<Theme>("theme", ["light", "dark"], "light"));
+  const [theme, setTheme] = useState<Theme>(() => stored<Theme>("theme", ["light", "dark"], "dark"));
 
   useEffect(() => {
     document.documentElement.lang = lang;
