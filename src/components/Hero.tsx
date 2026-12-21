@@ -136,21 +136,6 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
         </div>
       </header>
 
-      {/* Phones and tablets: DESIGN.md "Floating Pricing Callout" at the foot of the first screen,
-          scrolling away with it — glass 28px capsule with the blue pill inside. */}
-      <div
-        className="anim-fade-up absolute inset-x-4 top-[calc(100svh-1rem)] z-30 -translate-y-full mx-auto flex max-w-md items-center justify-between gap-4 rounded-[28px] border glass py-3 pl-5 pr-3 lg:hidden short:!flex"
-        style={delay(1400)}
-      >
-        <p className="min-w-0">
-          <span className="block truncate text-body-sm font-semibold">{profile.role}</span>
-          <span className="block truncate text-control text-slate">{profile.location}</span>
-        </p>
-        <BluePill href="#contact" className="shrink-0 px-4 py-2">
-          {t("nav.letsTalk")}
-        </BluePill>
-      </div>
-
       <div
         ref={stage}
         className="hero-stage sticky top-0 h-[100svh] overflow-hidden"
@@ -287,6 +272,27 @@ export function Hero({ profile, socials }: { profile: Profile; socials: Social[]
         >
           {t("hero.scroll")}
           <span className="scroll-cue block h-8 w-px bg-ink/40" />
+        </div>
+
+        {/* Phones and tablets: DESIGN.md "Floating Pricing Callout", held at the foot of the screen
+            while the hero is pinned and faded out as you scroll (not scrolled away). Once invisible
+            it also drops below the clipped stage, so it can't be tapped. */}
+        <div
+          className="absolute inset-x-4 bottom-4 z-30 lg:hidden short:!block"
+          style={{
+            opacity: v("1 - var(--hp, 0) * 4"),
+            translate: `0 ${v("max(0, var(--hp, 0) * 4 - 1) * 200%")}`,
+          }}
+        >
+          <div
+            className="anim-fade-up mx-auto flex max-w-md items-center justify-between gap-4 rounded-[28px] border glass px-5 py-3"
+            style={delay(1400)}
+          >
+            <p className="min-w-0">
+              <span className="block truncate text-body-sm font-semibold">{`${profile.firstName} ${profile.lastName}`}</span>
+              <span className="block truncate text-control text-slate">{profile.location}</span>
+            </p>
+          </div>
         </div>
 
         {/* Night falls: the sky fades into the page as the stage leaves. */}
