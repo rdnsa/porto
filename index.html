@@ -4,17 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#07080a" />
-    <!-- Apply the saved theme/language before first paint (defaults: dark, English). -->
+    <!-- Every visit opens in dark mode; apply the saved language before first paint (default English). -->
     <script>
       var d = document.documentElement;
-      var theme = "dark";
       try {
-        if (localStorage.getItem("theme") === "light") theme = "light";
         if (localStorage.getItem("lang") === "id") d.lang = "id";
       } catch (e) {}
-      d.dataset.theme = theme;
-      d.style.colorScheme = theme;
-      if (theme === "light") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f3f5f8");
+      d.dataset.theme = "dark";
+      d.style.colorScheme = "dark";
     </script>
     <title>Raden Issa — Product &amp; Project Manager</title>
     <meta
@@ -22,9 +19,12 @@
       content="Raden Mochamad Issa Wirakusumah — Product &amp; Project Manager driving projects, products &amp; growth."
     />
     <link rel="canonical" href="https://radenissa.pages.dev/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Raden Mochamad Issa Wirakusumah" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Raden Issa" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Raden Issa — Product &amp; Project Manager" />
     <meta
       property="og:description"
@@ -45,8 +45,42 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Intro curtain: wordmark plays, then App adds .done to lift it (hero intro animations wait for that). */
+      #preloader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,var(--sky-mid,#243250),var(--sky-edge,#07080a) 75%);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transition:opacity 1.3s cubic-bezier(.4,0,.2,1) .25s,visibility 0s 1.55s}
+      #preloader.done{opacity:0;visibility:hidden}
+      .pl-box{width:min(22rem,64vw);animation:pl-fade 1s ease both;transition:opacity .9s ease,filter .9s ease,transform .9s cubic-bezier(.4,0,.2,1)}
+      .done .pl-box{opacity:0;filter:blur(6px);transform:scale(1.04)}
+      .pl-mark{margin:0;text-align:center;white-space:nowrap;font:500 clamp(2.2rem,6vw,3.25rem)/1.5 var(--font-display,system-ui,sans-serif);letter-spacing:.2em;color:#fff}
+      .pl-mark{display:flex;justify-content:center}
+      /* Two dots spiral in to the centre and merge into R, which then opens into the full word. */
+      .pl-mark{position:relative;margin-right:-.2em;text-shadow:0 0 12px rgb(205 222 255/.8),0 0 32px rgb(130 165 245/.5)}
+      .pl-moon{position:absolute;left:calc(50% - .1em);top:50%;width:.22em;height:.22em;margin:-.11em 0 0 -.11em;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgb(205 222 255/.8),0 0 40px 12px rgb(130 165 245/.4);animation:pl-spiral-l 1.4s cubic-bezier(.4,0,.2,1) .15s both}
+      .pl-moon.r{animation-name:pl-spiral-r}
+      [data-theme="light"] .pl-moon{background:#ffd978;box-shadow:0 0 12px 3px rgb(255 200 90/.8),0 0 40px 12px rgb(255 190 70/.4)}
+      .pl-r{animation:pl-merge .85s cubic-bezier(.22,1,.36,1) 1.3s both}
+      /* The rest opens from zero width (grid 0fr→1fr), so R glides from centre to its place. */
+      .pl-rest{display:grid;animation:pl-open 1.2s cubic-bezier(.65,0,.35,1) 1.95s both}
+      .pl-clip{min-width:0;overflow:hidden;padding:.6em .6em .6em 0;margin:-.6em -.6em -.6em 0}
+      .pl-clip span{display:inline-block;animation:pl-in .8s cubic-bezier(.22,1,.36,1) calc(2.15s + var(--i)*100ms) both}
+      .pl-track{margin-top:2.5rem;height:1px;background:rgb(255 255 255/.15)}
+      .pl-line{height:100%;transform-origin:left;background:linear-gradient(to right,rgb(255 255 255/.2),#fff);animation:pl-fill 1s cubic-bezier(.65,0,.35,1) 2.5s both}
+      [data-theme="light"] .pl-mark{color:#1b2233;text-shadow:0 0 12px rgb(255 200 90/.7),0 0 32px rgb(255 190 70/.4)}
+      [data-theme="light"] .pl-track{background:rgb(27 34 51/.15)}
+      [data-theme="light"] .pl-line{background:linear-gradient(to right,rgb(27 34 51/.2),#1b2233)}
+      :root:has(#preloader:not(.done)) :is(.anim-fade-up,.anim-fade-in){animation-play-state:paused}
+      @keyframes pl-fade{from{opacity:0}}
+      @keyframes pl-in{from{opacity:0;filter:blur(8px);transform:scale(.92)}}
+      @keyframes pl-open{from{grid-template-columns:0fr}to{grid-template-columns:1fr}}
+      @keyframes pl-spiral-l{from{transform:rotate(-540deg) translateX(-1.1em);opacity:0}15%,85%{opacity:1}to{transform:rotate(0) translateX(0);opacity:0}}
+      @keyframes pl-spiral-r{from{transform:rotate(-540deg) translateX(1.1em);opacity:0}15%,85%{opacity:1}to{transform:rotate(0) translateX(0);opacity:0}}
+      @keyframes pl-merge{from{opacity:0;filter:blur(10px);transform:scale(.4);text-shadow:0 0 30px #fff}60%{text-shadow:0 0 20px rgb(205 222 255/.9)}}
+      @keyframes pl-fill{from{transform:scaleX(0)}}
+      @media (prefers-reduced-motion:reduce){#preloader *{animation:none!important}.pl-moon{display:none}}
+    </style>
   </head>
   <body>
+    <div id="preloader" aria-hidden="true"><div class="pl-box"><p class="pl-mark"><i class="pl-moon"></i><i class="pl-moon r"></i><span class="pl-r">R</span><span class="pl-rest"><span class="pl-clip"><span style="--i:0">D</span><span style="--i:1">N</span><span style="--i:2">S</span><span style="--i:3">A</span></span></span></p><div class="pl-track"><div class="pl-line"></div></div></div></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

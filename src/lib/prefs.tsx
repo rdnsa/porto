@@ -45,10 +45,10 @@ interface Preferences {
 
 const PreferencesContext = createContext<Preferences | null>(null);
 
-/** Language and colour theme, remembered per browser. index.html applies both before first paint. */
+/** Language (remembered per browser) and colour theme (every visit opens dark). index.html applies both before first paint. */
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Locale>(() => stored("lang", LOCALES, "en"));
-  const [theme, setTheme] = useState<Theme>(() => stored<Theme>("theme", ["light", "dark"], "dark"));
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -65,7 +65,6 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   // (View Transitions). Without that API, or with reduced motion, it simply switches.
   const toggleTheme = useCallback((origin?: { x: number; y: number }) => {
     const next: Theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    store("theme", next);
     const swap = () => {
       flushSync(() => setTheme(next));
       applyTheme(next);

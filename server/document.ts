@@ -13,6 +13,10 @@ const escapeHtml = (value: string) =>
 
 const plain = (value: string) => value.replaceAll("**", "");
 
+/** Search engines show ~155 characters of a description: cut at a word boundary. */
+const clip = (value: string, max = 155) =>
+  value.length <= max ? value : `${value.slice(0, value.lastIndexOf(" ", max - 1)).replace(/[\s,.;:—-]+$/, "")}…`;
+
 const absolute = (site: string, key: string | null) =>
   key ? (/^https?:\/\//.test(key) ? key : `${site}/media/${key}`) : null;
 
@@ -20,7 +24,7 @@ export function homeMeta(portfolio: Portfolio, site: string): PageMeta {
   const { profile } = portfolio;
   return {
     title: `${profile.firstName} ${profile.lastName} — ${profile.role}`,
-    description: `${profile.fullName} — ${profile.role}. ${plain(profile.tagline)} ${plain(profile.intro)}`,
+    description: clip(`${profile.fullName} — ${profile.role}. ${plain(profile.tagline)} ${plain(profile.intro)}`),
     url: `${site}/`,
     image: absolute(site, profile.ogImage),
     imageAlt: `${profile.firstName} ${profile.lastName}, ${profile.role}`,
@@ -31,7 +35,7 @@ export function projectMeta(portfolio: Portfolio, project: Project, site: string
   const { profile } = portfolio;
   return {
     title: `${project.name} — ${profile.firstName} ${profile.lastName}`,
-    description: plain(`${project.tagline} ${project.summary}`),
+    description: clip(plain(`${project.tagline} ${project.summary}`)),
     url: `${site}/work/${project.slug}`,
     image: absolute(site, project.cover),
     imageAlt: project.coverAlt,
@@ -56,6 +60,38 @@ function personSchema(portfolio: Portfolio, site: string) {
   };
 }
 
+function projectSchema(portfolio: Portfolio, project: Project, site: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.name,
+    headline: plain(project.tagline),
+    description: plain(project.summary),
+    url: `${site}/work/${project.slug}`,
+    image: absolute(site, project.cover),
+    author: { "@type": "Person", name: portfolio.profile.fullName, url: `${site}/` },
+  };
+}
+
+/**
+ * Plain-HTML version of the page inside #root: crawlers and no-JS readers get the real text and
+ * links to every case study. React replaces it on mount.
+ */
+function fallbackContent(portfolio: Portfolio, project: Project | null) {
+  const { profile, projects, socials } = portfolio;
+  const e = (value: string) => escapeHtml(plain(value));
+  const focus = project
+    ? `<article><h2>${e(project.name)}</h2><p>${e(project.tagline)}</p><p>${e(project.summary)}</p></article>`
+    : "";
+  return [
+    `<main><h1>${e(`${profile.firstName} ${profile.lastName}`)} — ${e(profile.role)}</h1>`,
+    `<p>${e(profile.tagline)} ${e(profile.intro)}</p><p>${e(profile.summary)}</p>`,
+    focus,
+    `<h2>Work</h2><ul>${projects.map((p) => `<li><a href="/work/${encodeURIComponent(p.slug)}">${e(p.name)}</a> — ${e(p.tagline)}</li>`).join("")}</ul>`,
+    `<ul>${socials.map((s) => `<li><a href="${escapeHtml(s.url)}" rel="me">${e(s.label)}</a></li>`).join("")}</ul></main>`,
+  ].join("");
+}
+
 /** Serialises JSON for an inline <script>, so "</script>" inside content cannot break out of it. */
 const inlineJson = (value: unknown) => JSON.stringify(value).replace(/</g, "\u003c");
 
@@ -63,7 +99,14 @@ const inlineJson = (value: unknown) => JSON.stringify(value).replace(/</g, "\u00
  * Streams the SPA shell with the portfolio embedded (no API round trip on first paint)
  * and page-specific meta tags for search engines and link previews.
  */
-export function renderDocument(shell: Response, portfolio: Portfolio, meta: PageMeta, site: string, status = 200): Response {
+export function renderDocument(
+  shell: Response,
+  portfolio: Portfolio,
+  meta: PageMeta,
+  site: string,
+  status = 200,
+  project: Project | null = null,
+): Response {
   const setContent = (content: string) => ({
     element(el: Element) {
       el.setAttribute("content", content);
@@ -72,7 +115,9 @@ export function renderDocument(shell: Response, portfolio: Portfolio, meta: Page
 
   const head = [
     meta.image ? `<meta property="og:image:alt" content="${escapeHtml(meta.imageAlt)}">` : "",
+    meta.image ? `<meta name="twitter:image:alt" content="${escapeHtml(meta.imageAlt)}">` : "",
     `<script type="application/ld+json">${inlineJson(personSchema(portfolio, site))}</script>`,
+    project ? `<script type="application/ld+json">${inlineJson(projectSchema(portfolio, project, site))}</script>` : "",
   ].join("");
 
   const rewritten = new HTMLRewriter()
@@ -100,6 +145,11 @@ export function renderDocument(shell: Response, portfolio: Portfolio, meta: Page
     .on("head", {
       element(el) {
         el.append(head, { html: true });
+      },
+    })
+    .on("#root", {
+      element(el) {
+        el.setInnerContent(fallbackContent(portfolio, project), { html: true });
       },
     })
     .on("body", {

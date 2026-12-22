@@ -10,7 +10,7 @@ export const onRequestGet: PagesFunction<Env, "slug"> = async ({ env, params, re
     if (!portfolio) return shell;
     const project = portfolio.projects.find((p) => p.slug === params.slug);
     const meta = project ? projectMeta(portfolio, project, env.SITE_URL) : homeMeta(portfolio, env.SITE_URL);
-    return renderDocument(shell, portfolio, meta, env.SITE_URL, project ? 200 : 404);
+    return renderDocument(shell, portfolio, meta, env.SITE_URL, project ? 200 : 404, project ?? null);
   } catch (error) {
     console.error("Could not embed portfolio data", error);
     return shell;

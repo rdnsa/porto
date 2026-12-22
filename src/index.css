@@ -280,11 +280,8 @@
 .marquee {
   animation: marquee 30s linear infinite;
 }
-.tools-marquee .marquee {
-  animation-duration: 28s;
-}
 /* Every other row runs the other way (here, not as a utility: this unlayered shorthand would override it). */
-.tools-marquee .marquee:nth-child(even) {
+.tools-marquee > :nth-child(even) .marquee {
   animation-direction: reverse;
 }
 .tool-logo {

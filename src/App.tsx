@@ -33,6 +33,13 @@ export default function App() {
 
   useInPageLinks(portfolio !== null);
 
+  // Lift the intro curtain (index.html) once content is in, after the wordmark (~3.6s) has played.
+  useEffect(() => {
+    if (!portfolio) return;
+    const t = setTimeout(() => document.getElementById("preloader")?.classList.add("done"), Math.max(0, 3600 - performance.now()));
+    return () => clearTimeout(t);
+  }, [portfolio !== null]);
+
   // Unknown /work/:slug (renamed or unpublished in D1): fall back to the home page.
   useEffect(() => {
     if (portfolio && route.slug && !project) route.close();
