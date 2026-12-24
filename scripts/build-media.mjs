@@ -24,13 +24,13 @@ const jobs = [
   ...shots("kato-report", ["home", "reports", "chatbot", "building-map"]),
   ...shots("satellite-of-glow", ["home", "whats-new", "about", "zodiac-lotion", "element-wash", "perfume", "articles", "reseller"]),
   ...shots("satglow-store", ["catalog-dark", "home", "shelf", "zodiac-finder", "products", "collection", "product", "product-details", "home-zh", "product-dark"]),
+  ...shots("nordpartners", ["home"]),
   { key: "projects/ifc-news/search-console.webp", from: "pdf/ifc-search-console.png", crop: { left: 150, top: 88, width: 521, height: 226 } },
   { key: "projects/ifc-news/sprint-board.webp", from: "pdf/ifc-sprint-board.png", crop: { left: 0, top: 47, width: 547, height: 244 } },
   { key: "projects/ifc-news/team.webp", from: "pdf/ifc-team.png" },
   { key: "projects/satglow-erp/dashboard.webp", from: "pdf/satglow-dashboard.png", crop: { left: 0, top: 97, width: 1084, height: 484 } },
   { key: "projects/nose-one/dashboard.webp", from: "pdf/nose-one-dashboard.png" },
   { key: "projects/genius-ai/devices.webp", from: "pdf/genius-ai-devices.png" },
-  { key: "projects/nordpartners/home.webp", from: "pdf/nordpartners-home.png" },
   { key: "projects/aix-expo/home.webp", from: "pdf/aix-home.png" },
 ];
 
